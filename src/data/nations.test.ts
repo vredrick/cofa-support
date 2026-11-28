@@ -79,7 +79,7 @@ describe('FSM_PASSPORT_INFO parity with the published content file', () => {
 
   it('mails applications to the Division of Immigration in Palikir', () => {
     expect(FSM_PASSPORT_INFO.offices[0].name).toContain('Division of Immigration');
-    expect(FSM_PASSPORT_INFO.offices[0].address).toContain('P.O. Box PS-105, Palikir');
+    expect(FSM_PASSPORT_INFO.offices[0].address).toContain('P.O. Box PS-157, Palikir');
     expect(JSON.stringify(FSM_PASSPORT_INFO)).not.toMatch(/PS-123|\$80|Fort Street|Hagatna/);
   });
 });
