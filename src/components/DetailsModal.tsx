@@ -29,6 +29,10 @@ export default function DetailsModal({ open, onClose, onStartApplication }: Deta
         </div>
 
         <div className="p-6 space-y-6">
+          <p className="text-sm text-muted">
+            Print Form 500B, sign it in front of a notary, and mail it to the FSM Division of Immigration in Palikir.
+          </p>
+
           {/* Requirements */}
           <section>
             <div className="flex items-center gap-2 mb-3">
@@ -83,7 +87,7 @@ export default function DetailsModal({ open, onClose, onStartApplication }: Deta
           <section>
             <div className="flex items-center gap-2 mb-3">
               <span className="material-symbols-outlined text-ocean text-[22px]">location_on</span>
-              <h3 className="font-bold text-ink text-lg font-mono">Passport Offices</h3>
+              <h3 className="font-bold text-ink text-lg font-mono">Where to Send It and Get Help</h3>
             </div>
             <div className="space-y-3">
               {FSM_PASSPORT_INFO.offices.map((office) => (
@@ -97,7 +101,7 @@ export default function DetailsModal({ open, onClose, onStartApplication }: Deta
 
           {/* Disclaimer */}
           <p className="text-xs text-muted/70 italic">
-            Fees and processing times are estimates and may vary. Contact the nearest passport office for current information.
+            Fees and processing times are estimates and may change. Contact the FSM Embassy or the nearest consulate for current information before submitting.
           </p>
         </div>
 

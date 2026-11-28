@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { NATIONS, FSM_PASSPORT_INFO } from './nations';
+import fsmContent from '../../public/content/fsm.json';
 
 describe('NATIONS', () => {
   it('contains exactly 3 nations', () => {
@@ -63,5 +64,22 @@ describe('FSM_PASSPORT_INFO', () => {
       expect(office.name).toBeTruthy();
       expect(office.address).toBeTruthy();
     }
+  });
+});
+
+describe('FSM_PASSPORT_INFO parity with the published content file', () => {
+  it('matches public/content/fsm.json, which the iOS app fetches', () => {
+    expect(FSM_PASSPORT_INFO).toEqual({
+      requirements: fsmContent.requirements,
+      fees: fsmContent.fees,
+      processingTime: fsmContent.processingTime,
+      offices: fsmContent.offices,
+    });
+  });
+
+  it('mails applications to the Division of Immigration in Palikir', () => {
+    expect(FSM_PASSPORT_INFO.offices[0].name).toContain('Division of Immigration');
+    expect(FSM_PASSPORT_INFO.offices[0].address).toContain('P.O. Box PS-105, Palikir');
+    expect(JSON.stringify(FSM_PASSPORT_INFO)).not.toMatch(/PS-123|\$80|Fort Street|Hagatna/);
   });
 });

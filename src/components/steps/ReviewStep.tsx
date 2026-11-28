@@ -166,7 +166,7 @@ export default function ReviewStep({ data, onEdit, onBack }: ReviewStepProps) {
       <div className="space-y-6">
         <div>
           <h2 className="text-4xl font-bold tracking-tight text-ink">Your form is <span className="font-serif italic text-ocean">ready to print</span></h2>
-          <p className="text-lg text-muted mt-2">Review your filled PDF, then download, print, and sign it. Submit it yourself to the appropriate office.</p>
+          <p className="text-lg text-muted mt-2">Review your filled PDF, then download and print it. Sign it in front of a notary and mail it to the FSM Division of Immigration in Palikir.</p>
         </div>
 
         <iframe
