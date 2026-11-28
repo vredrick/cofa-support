@@ -1,6 +1,7 @@
 'use client';
 
 import { FORMS } from '@/data/forms';
+import { FooterLinks } from '@/components/SitePage';
 
 interface LandingPageProps { onStartApplication: () => void; }
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH || '';
@@ -61,6 +62,7 @@ export default function LandingPage({ onStartApplication }: LandingPageProps) {
       <footer className="library-footer">
         <p>COFA Support is an independent community tool. Forms are prepared here; you submit them to the relevant office.</p>
         <p>Your answers stay in your browser.</p>
+        <FooterLinks />
       </footer>
     </div>
   );

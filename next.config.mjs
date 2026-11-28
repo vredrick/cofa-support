@@ -4,6 +4,8 @@ const basePath = isGitHubPages ? '/cofa-support' : '';
 
 const nextConfig = {
   output: 'export',
+  // Export each route as <route>/index.html so GitHub Pages serves /privacy/ and /support/.
+  trailingSlash: true,
   images: { unoptimized: true },
   basePath,
   assetPrefix: isGitHubPages ? '/cofa-support/' : '',

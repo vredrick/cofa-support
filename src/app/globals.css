@@ -189,6 +189,30 @@ body {
 .library-footer { max-width: 1200px; margin: auto; padding: 24px 20px 28px; border-top: 1px solid #d4dfe8; text-align: center; font-size: 14px; line-height: 1.7; }
 .library-footer p + p { margin-top: 12px; }
 #forms { scroll-margin-top: 20px; }
+.library-footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 24px; margin-top: 12px; }
+.library-footer-links a { display: inline-flex; align-items: center; min-height: 44px; color: #1B4F72; text-decoration: underline; text-underline-offset: 4px; }
+/* Plain reading pages (privacy, support) share the form library's header and footer. */
+.site-page-main { max-width: 760px; margin: auto; padding: 42px 20px 48px; }
+.site-page-main h1 { font-family: var(--font-serif), Georgia, serif; font-size: clamp(38px, 5vw, 60px); line-height: 1.12; font-weight: 400; letter-spacing: -1.5px; margin: 0 0 14px; }
+.site-page-lead { font-size: 19px; line-height: 1.65; color: #486581; }
+.site-page-meta { margin-top: 10px; font-size: 15px; color: #486581; }
+.site-page-main section { border-top: 1px solid #d4dfe8; margin-top: 36px; padding-top: 28px; }
+.site-page-main h2 { font-size: 26px; font-weight: 700; letter-spacing: -.5px; line-height: 1.3; margin: 0 0 14px; }
+.site-page-main h3 { font-size: 19px; font-weight: 700; line-height: 1.4; margin: 24px 0 8px; }
+.site-page-main p, .site-page-main li { font-size: 17px; line-height: 1.7; }
+.site-page-main p + p, .site-page-main p + ul, .site-page-main ul + p { margin-top: 12px; }
+.site-page-main ul { list-style: disc; padding-left: 24px; }
+.site-page-main li + li { margin-top: 6px; }
+.site-page-main a { color: #1B4F72; text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
+.site-page-main a:hover { color: #2471A3; }
+.site-page-summary { margin-top: 28px; padding: 20px 22px; border-radius: 8px; background: #F0F4F8; }
+.site-page-summary h2 { font-size: 20px; margin-bottom: 10px; }
+.site-page-offices { list-style: none !important; padding: 0 !important; display: grid; gap: 14px; margin-top: 14px; }
+.site-page-offices li { margin: 0 !important; padding: 16px 18px; border: 1px solid #d4dfe8; border-radius: 8px; }
+.site-page-offices strong { display: block; font-size: 17px; }
+.site-page-offices span { display: block; color: #486581; font-size: 16px; }
+.site-page-note { font-size: 15px !important; color: #486581; }
+.site-page-disclaimer { margin-top: 36px; padding-top: 24px; border-top: 1px solid #d4dfe8; font-size: 15px !important; color: #486581; }
 @media (max-width: 900px) {
   .library-row { grid-template-columns: 60px minmax(0, 1fr) 142px; gap: 20px; }
   .library-category { display: none; }
@@ -221,5 +245,12 @@ body {
   .library-how li { font-size: 15px; gap: 15px; }
   .library-step { width: 38px; height: 38px; font-size: 21px; }
   .library-footer { margin: 0 20px; padding: 22px 0; font-size: 12px; text-align: left; }
+  .library-footer-links { justify-content: flex-start; gap: 0 20px; }
+  .library-header nav.site-nav { gap: 18px; }
+  .library-header nav.site-nav a:last-child { display: inline; }
+  .site-page-main { padding-top: 32px; }
+  .site-page-lead { font-size: 17px; }
+  .site-page-main h2 { font-size: 22px; }
+  .site-page-main p, .site-page-main li { font-size: 16px; }
 }
 @media (prefers-reduced-motion: reduce) { .step-animate-in, .animate-slide-in-right { animation: none; } .forms-home * { transition: none; scroll-behavior: auto; } }
