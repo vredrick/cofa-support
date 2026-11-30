@@ -242,6 +242,7 @@ body {
 
 .app-facts-inner { max-width: 1160px; margin: auto; padding: 64px 20px; }
 .app-facts h2, .web-forms h2 { font-size: clamp(28px, 3vw, 36px); font-weight: 700; letter-spacing: -.8px; line-height: 1.2; margin: 0 0 24px; }
+.app-facts-lead { font-size: 18px; color: #486581; margin: -12px 0 24px; }
 .app-facts ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 40px; }
 .app-facts li { display: flex; align-items: flex-start; gap: 12px; font-size: 17px; line-height: 1.55; }
 .app-facts li svg { color: #1B4F72; margin-top: 2px; }

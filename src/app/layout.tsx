@@ -22,11 +22,11 @@ const spaceMono = Space_Mono({
 });
 
 const DESCRIPTION =
-  'A free iPhone app made for FSM citizens living under COFA. Fill out your passport application, find your I-94 record, and register to vote, then make a PDF ready to print. No iPhone? Use the web forms.';
+  'A free iPhone app made for FSM citizens living under COFA. Fill out your FSM passport application, get your I-94 record, and prepare FSM election forms. Print, sign, and send. No iPhone? Use the web forms.';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://cofasupport.com'),
-  title: 'COFA Support | The iPhone app for FSM passport, I-94 and election forms',
+  title: 'COFA Support | FSM passport, I-94 and voting forms on your iPhone',
   description: DESCRIPTION,
   openGraph: { title: 'COFA Support', description: DESCRIPTION, url: '/', siteName: 'COFA Support', type: 'website' },
   // Safari's Smart App Banner, only once the app is live on the App Store.

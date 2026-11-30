@@ -47,11 +47,11 @@ export const APP_SCREENSHOTS: readonly AppScreenshot[] = [
   },
   {
     number: 2,
-    caption: 'Apply for your FSM passport, step by step',
+    caption: 'Fill out your passport application, step by step',
     topic: 'Passport',
     body: [
-      'Answer plain-language questions about yourself and your parents, one step at a time. Your answers save automatically, so you can stop and come back later.',
-      'Help with passport requirements, fees, and where to send your application is built in.',
+      'Fill out the application for your first FSM passport, a renewal, or a replacement for a passport that was lost, stolen, or damaged.',
+      'Answer simple questions, one step at a time. Your answers save as you go, so you can stop and come back later.',
     ],
     src: null,
   },
@@ -60,8 +60,8 @@ export const APP_SCREENSHOTS: readonly AppScreenshot[] = [
     caption: 'Your passport application, ready to print',
     topic: 'Passport',
     body: [
-      'The app fills in the real passport application form (Form 500B) for you and makes a PDF. Share it, save it to Files, or print it with AirPrint.',
-      'Then sign it in front of a notary and mail it with your photos and the fee.',
+      'The app fills in the real FSM passport application (Form 500B) for you, ready to print, sign, and send. Replacing a lost, stolen, or damaged passport? The app adds the Embassy\u2019s affidavit too.',
+      'See what to bring, the estimated fees, and where to send your application.',
     ],
     src: null,
   },
@@ -70,18 +70,18 @@ export const APP_SCREENSHOTS: readonly AppScreenshot[] = [
     caption: 'Find your I-94 record with step-by-step help',
     topic: 'I-94',
     body: [
-      'Your I-94 shows you entered the U.S. legally. The app opens the official U.S. CBP website, guides you through each step, and fills in your details when you tap.',
-      'Getting your I-94 record from CBP is free.',
+      'Your I-94 shows that you entered the U.S. legally. COFA Support opens the official U.S. CBP website inside the app and guides you through it.',
+      'Tap to fill in your name, date of birth, and passport number, then save a copy of your I-94 on your iPhone to print or share.',
     ],
     src: null,
   },
   {
     number: 5,
-    caption: 'Register to vote in FSM elections',
+    caption: 'Fill out your FSM voter registration',
     topic: 'Voting',
     body: [
-      'Fill out the voter registration application, including the sworn affidavit. Pick your state and election district from the official list.',
-      'You can also request an absentee ballot for the March 2, 2027 FSM Congressional General Election.',
+      'Fill out the voter registration application. Pick your state and election district from the official list.',
+      'Fill out the absentee ballot application for the March 2, 2027 FSM Congressional General Election. Requests for a ballot by mail must arrive by January 21, 2027.',
     ],
     src: null,
   },
@@ -90,8 +90,8 @@ export const APP_SCREENSHOTS: readonly AppScreenshot[] = [
     caption: 'Sign on screen, or print and sign by hand',
     topic: 'Signing',
     body: [
-      'On election forms, draw your signature on the screen, or print the form and sign it on paper.',
-      'If you sign on screen, you can email your voter registration and copies of your documents to the National Election Office from your own Mail app.',
+      'Sign election forms on the screen, or print them and sign by hand.',
+      'A signed voter registration can be emailed to the National Election Office from your own Mail app.',
     ],
     src: null,
   },
@@ -100,8 +100,8 @@ export const APP_SCREENSHOTS: readonly AppScreenshot[] = [
     caption: 'Your answers stay on your iPhone',
     topic: 'Privacy',
     body: [
-      'There is no account and no sign-in. Nothing you type is uploaded. Saved forms are encrypted on your iPhone.',
-      'A form leaves your phone only when you choose to share, print, save, or email it. You can delete everything at any time in Settings.',
+      'Your answers, saved details, and documents are encrypted on your iPhone, and you can lock them with Face ID. Nothing you type is sent to us.',
+      'Your I-94 details go only to the official CBP website, when you choose to use it. You can delete everything at any time in Settings.',
     ],
     src: null,
   },
@@ -109,10 +109,10 @@ export const APP_SCREENSHOTS: readonly AppScreenshot[] = [
 
 /** "Made for your phone" in the listing, without the points the sections above already make. */
 export const APP_FACTS = [
-  'Free. No ads and no in-app purchases.',
   'No account and no sign-in.',
-  'The forms work without internet.',
-  'Keep more than one form, for yourself or for family members.',
-  'Share the PDF, save it to Files, or print it with AirPrint.',
+  'Save details for yourself and your family once, and use them on every form.',
+  'Keep copies of your passport, I-94, and other documents in one place.',
+  'Share your PDF, save it to Files, or print it with AirPrint.',
+  'Contact the FSM Embassy and consulates from the Help tab.',
   'Supports larger text sizes, VoiceOver, and Dark Mode.',
 ] as const;

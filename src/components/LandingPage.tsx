@@ -103,14 +103,14 @@ export default function LandingPage({ onStartApplication }: LandingPageProps) {
               <p className="hero-eyebrow">{hero.topic}</p>
               <h1 id="page-title">{hero.caption}</h1>
               <p className="hero-lead">
-                Fill out your FSM passport application on your iPhone, find your I-94 record with step-by-step help, and
-                make a PDF that is ready to print and sign.
+                Fill out your FSM passport application, get your I-94 record, and prepare FSM election forms on your
+                iPhone. Print, sign, and send.
               </p>
               <AppStoreStatus />
               <ul className="hero-facts" aria-label="At a glance">
                 <li>Free</li>
                 <li>No account</li>
-                <li>Forms work offline</li>
+                <li>No ads</li>
               </ul>
               <p className="hero-web">
                 No iPhone? <a href="#forms">Fill out the form in your browser</a>.
@@ -149,6 +149,7 @@ export default function LandingPage({ onStartApplication }: LandingPageProps) {
         <section className="app-facts" aria-labelledby="facts-title">
           <div className="app-facts-inner">
             <h2 id="facts-title">Made for your phone</h2>
+            <p className="app-facts-lead">Free. No ads. No in-app purchases.</p>
             <ul>
               {APP_FACTS.map((fact) => (
                 <li key={fact}><CheckIcon /><span>{fact}</span></li>
@@ -157,7 +158,7 @@ export default function LandingPage({ onStartApplication }: LandingPageProps) {
             <div className="submit-note">
               <h3>You submit the form yourself</h3>
               <p>
-                The app prepares your form. It does not send anything to any government office for you. Sign the printed
+                The app prepares your forms. It does not send anything to any government office for you. Sign the printed
                 form and submit it to the right office, following that office&apos;s instructions.
               </p>
             </div>
@@ -169,7 +170,7 @@ export default function LandingPage({ onStartApplication }: LandingPageProps) {
           <div className="web-forms-inner">
             <h2 id="forms-title">No iPhone? Fill out the form in your browser</h2>
             <p className="web-forms-lead">
-              On an Android phone or a computer, use the web forms. They make the same PDF as the app. Your answers stay
+              On an Android phone or a computer, use the web forms. They fill in the same forms as the app. Your answers stay
               in your browser and are not saved, so download your PDF before you leave the page.
             </p>
             <ul className="library-list">
