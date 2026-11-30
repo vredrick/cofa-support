@@ -60,27 +60,33 @@ export default function PrivacyPage() {
 
       <section aria-labelledby="app">
         <h2 id="app">The iPhone app</h2>
-        <h3>What stays on your iPhone</h3>
+        <h3>What the app saves on your iPhone</h3>
+        <p>The app saves these on your iPhone, so you can come back to them:</p>
         <ul>
-          <li>
-            The app saves your answers on your iPhone so you can finish later. Saved forms are encrypted (locked) with
-            AES-256-GCM.
-          </li>
-          <li>
-            The key that unlocks them is kept in the iOS Keychain. It stays on this iPhone only and works only while your
-            iPhone is unlocked.
-          </li>
-          <li>The app never uploads your saved forms to us or to any cloud service.</li>
-          <li>Signatures you draw and document copies you add to an election form are never saved.</li>
-          <li>
-            PDFs are made on your iPhone. A PDF leaves your iPhone only when you choose Share, Print, Save to Files, or
-            Email.
-          </li>
-          <li>Your Light or Dark appearance choice is also saved on your iPhone.</li>
+          <li>forms you have started, and the PDFs the app made</li>
+          <li>My info: details you save for yourself and your family</li>
+          <li>Documents: photos or PDFs you add, such as a copy of your passport</li>
+          <li>I-94 copies: the record from the CBP website, saved as a PDF</li>
         </ul>
+        <p>
+          All of these are encrypted (locked) with AES-256-GCM. The key that unlocks them is kept in the iOS Keychain. It
+          stays on this iPhone only and works only while your iPhone is unlocked. The app never uploads any of them to us
+          or to any cloud service.
+        </p>
+        <p>
+          You can also turn on a Face ID lock for My info and Documents in Settings. It is off unless you turn it on.
+        </p>
+        <p>
+          Signatures you draw and document copies you add to an election form are never saved. A PDF leaves your iPhone
+          only when you choose Share, Print, Save to Files, or Email. Your Light or Dark appearance choice and the Face ID
+          lock setting are also saved on your iPhone.
+        </p>
 
         <h3>What the app sends online</h3>
-        <p>The app works without the internet. When it is online, it may do two small things. Neither one sends your answers.</p>
+        <p>
+          The forms work without the internet. When the app is online, it does three small things on its own. None of them sends
+          your answers, names, contact details, passport details, files, or photos.
+        </p>
         <p>
           <strong>1. Check for updated passport information.</strong> About once a day, the app downloads a public file of
           FSM passport fees, requirements, processing times, and office addresses from GitHub Pages (
@@ -88,9 +94,16 @@ export default function PrivacyPage() {
           GitHub may record basic technical details, such as your IP address, as described above.
         </p>
         <p>
-          <strong>2. Anonymous usage counts.</strong> Versions of the app that are set up for it send a short, fixed list of
-          anonymous events to a service called Aptabase. This helps us find where the passport form is confusing. The
-          events are:
+          <strong>2. Check for app updates.</strong> To get fixes to the app itself, the app asks Expo, the service the app
+          is built with, for a newer version. That request includes the app version, the iOS version, and a random ID that
+          Expo makes for this install of the app, so it can count installs. After a crash, the next request also includes
+          the error message. The random ID is not your name, your Apple ID, or your device&apos;s advertising ID, and we do
+          not link it to you. See{' '}
+          <a href="https://expo.dev/privacy">Expo&apos;s privacy policy</a>.
+        </p>
+        <p>
+          <strong>3. Anonymous usage counts.</strong> The app sends a short, fixed list of anonymous events to a service
+          called Aptabase. This helps us find where the passport form is confusing. The events are:
         </p>
         <ul>
           <li>the app was opened</li>
@@ -105,16 +118,28 @@ export default function PrivacyPage() {
           changes after an hour without use.
         </p>
         <p>
-          Usage events never include your answers, names, contact details, passport details, files, or photos. They do
-          not use your device&apos;s advertising ID or any lasting device ID, and they are not linked to you. The app does
-          not send crash reports. Election forms send no usage events at all.
+          Usage events never include what you type, files, or photos. They do not use your device&apos;s advertising ID or
+          any lasting device ID, and they are not linked to you. Election forms send no usage events at all.
+        </p>
+        <p>
+          On the App Store, this appears as &ldquo;Data Not Linked to You: Usage Data, Diagnostics, Identifiers&rdquo;. The
+          identifier is Expo&apos;s random install ID. Nothing the app sends is used to track you.
         </p>
 
-        <h3>Email and links</h3>
+        <h3>Getting your I-94 record</h3>
+        <p>
+          When you choose to get your I-94 record, the app opens the official U.S. CBP website (
+          <a href="https://i94.cbp.dhs.gov/">i94.cbp.dhs.gov</a>) inside the app. The details you enter for it, such as
+          your name, date of birth, and passport number, go only to CBP&apos;s website, and only when you tap to fill them
+          in. They are not sent to us. The CBP page may load Google&apos;s reCAPTCHA to check that you are a person.
+          CBP&apos;s own privacy policy applies to that website, and Google&apos;s applies to reCAPTCHA.
+        </p>
+
+        <h3>Email and other links</h3>
         <p>
           If you choose Email on a signed voter registration, the app opens Apple Mail with the PDF attached. Nothing is
-          sent until you tap Send. If you open a website from the app, such as the U.S. CBP I-94 site, that website&apos;s
-          own privacy policy applies.
+          sent until you tap Send. If you open another website from the app, that website&apos;s own privacy policy
+          applies.
         </p>
       </section>
 
@@ -123,17 +148,18 @@ export default function PrivacyPage() {
         <h3>In the app</h3>
         <ul>
           <li>
-            Go to <strong>Settings</strong> and tap <strong>Delete all data</strong>. This erases every saved form, the
-            encryption key, and the PDFs the app made, and resets the appearance setting.
+            Go to <strong>Settings</strong> and tap <strong>Delete all data</strong>. This erases every saved form, saved
+            person, document, I-94 copy and PDF the app made, and the encryption key. It also resets the appearance
+            setting and turns off the Face ID lock.
           </li>
-          <li>You can also delete one saved form from the Saved forms list.</li>
-          <li>Deleting the app removes its saved forms from your iPhone.</li>
+          <li>You can also delete one saved form, person, or document on its own.</li>
+          <li>Deleting the app removes everything it saved on your iPhone.</li>
           <li>
             PDFs you saved to Files, printed, or shared are outside the app. Delete those copies yourself.
           </li>
         </ul>
         <p>
-          Usage events are anonymous and are not linked to you, so we cannot find or delete them for one person.
+          Usage events and Expo&apos;s install ID are not linked to you, so we cannot find or delete them for one person.
         </p>
         <h3>On the website</h3>
         <p>
@@ -145,7 +171,7 @@ export default function PrivacyPage() {
       <section aria-labelledby="children">
         <h2 id="children">Children</h2>
         <p>
-          COFA Support is not made for children under 13. Because we do not collect personal information, we do not
+          COFA Support is not made for children under 13. We do not ask for or collect personal information, so we do not
           knowingly collect it from children.
         </p>
       </section>
