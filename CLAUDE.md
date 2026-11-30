@@ -29,7 +29,7 @@ npm run build     # Build static export to out/
 npm run lint      # Run ESLint
 npm run start     # Start production server (not typically used; app is static)
 
-# GitHub Pages build (sets basePath to /cofa-support)
+# GitHub Pages build (same output; the site has no base path)
 GITHUB_PAGES=true npm run build
 ```
 
@@ -93,7 +93,7 @@ cofa-support/
 - **Fully client-side:** Every component uses `'use client'`. There are no server components, no API routes, and no server-side data fetching. The build output (`out/`) is a set of static HTML/JS/CSS files.
 - **Privacy-first:** The PDF template is fetched from `public/`, filled in-browser with pdf-lib, and downloaded/shared directly. Nothing touches a server.
 - **Static export:** `next.config.mjs` sets `output: 'export'` and `images: { unoptimized: true }`. The app can be hosted on any static file server (S3, GitHub Pages, Netlify, etc.).
-- **GitHub Pages deploy:** When `GITHUB_PAGES=true` is set, `next.config.mjs` adds `basePath: '/cofa-support'` and `assetPrefix: '/cofa-support/'`. The `NEXT_PUBLIC_BASE_PATH` env var is exposed so runtime asset fetches (PDF template, passport images) use the correct subpath. The GitHub Actions workflow in `.github/workflows/deploy.yml` handles build and deploy automatically on push to `main`.
+- **GitHub Pages deploy:** The site is served from the root of its custom domain, https://cofasupport.com (since 2026-11-30; DNS is on Vercel, `public/CNAME` names the domain). There is no base path; `NEXT_PUBLIC_BASE_PATH` is kept as an empty string so code that prefixes raw asset URLs still works. The old https://vredrick.github.io/cofa-support/ URLs redirect to the domain. The GitHub Actions workflow in `.github/workflows/deploy.yml` handles build and deploy automatically on push to `main`.
 
 ### View Architecture
 
@@ -276,7 +276,7 @@ Custom values added to `borderWidth` in `tailwind.config.ts` (e.g., `'3': '3px'`
 - No `next/image` optimization (images are unoptimized)
 - The PDF template must be in `public/` and is fetched at runtime via `fetch()`
 - All routing is client-side; there is one page (`/`) with a view state toggle (landing vs wizard)
-- **BasePath handling:** When deployed to GitHub Pages, all assets live under `/cofa-support/`. Next.js handles `basePath` for JS/CSS bundles and `<Link>` components automatically. For raw `<img>` tags and `fetch()` calls to `public/` files, you must prefix with `process.env.NEXT_PUBLIC_BASE_PATH` (see `LandingPage.tsx` and `pdf-filler.ts` for examples). Locally this env var is empty, so paths resolve to `/` as usual.
+- **BasePath handling:** The site has no base path (it is served from the root of cofasupport.com). Raw `<img>` tags and `fetch()` calls to `public/` files still prefix `process.env.NEXT_PUBLIC_BASE_PATH`, which is empty, so a base path can return without touching them.
 
 ### Share API
 
@@ -306,5 +306,5 @@ This is a small project with a flat structure. The key files to understand are:
 | `src/components/steps/` | Individual wizard steps — the UI for data entry |
 | `src/components/ui/` | Reusable form components — shared across all steps |
 | `src/app/globals.css` | Tailwind component classes + landing page styles + slide-in-right animation |
-| `next.config.mjs` | Static export config + GitHub Pages basePath/assetPrefix |
+| `next.config.mjs` | Static export config (no base path; served from cofasupport.com) |
 | `.github/workflows/deploy.yml` | GitHub Actions workflow — auto-deploys to GitHub Pages on push to main |

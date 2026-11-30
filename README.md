@@ -27,10 +27,10 @@ GITHUB_PAGES=true npm run build
 ## Hosting
 
 - Repository: https://github.com/vredrick/cofa-support
-- Website: https://vredrick.github.io/cofa-support/
+- Website: https://cofasupport.com/ (the old https://vredrick.github.io/cofa-support/ redirects here)
 - VPS checkout: `/home/vredrick/cofa-support`
 - The existing GitHub Actions workflow builds a Next.js static export and deploys `out/` to GitHub Pages on a push to `main`.
-- `next.config.mjs` sets `/cofa-support` as the production base path. Public asset URLs must respect this path. Election pages use relative URLs so they work both locally and under GitHub Pages.
+- The site is served from the root of https://cofasupport.com (GitHub Pages custom domain, DNS on Vercel), so there is no base path. Election pages use relative URLs so they work both locally and under GitHub Pages.
 
 ## Adding another form
 

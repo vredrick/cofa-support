@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   description: 'How the COFA Support website and iPhone app handle your information. Your form answers stay on your device.',
 };
 
-const CONTENT_URL = 'https://vredrick.github.io/cofa-support/content/fsm.json';
+const CONTENT_URL = 'https://cofasupport.com/content/fsm.json';
 
 export default function PrivacyPage() {
   return (
