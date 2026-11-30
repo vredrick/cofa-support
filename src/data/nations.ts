@@ -59,7 +59,7 @@ export const FSM_PASSPORT_INFO = {
     },
     {
       name: 'FSM Embassy, Washington, D.C.',
-      address: '1725 N Street NW, Washington, DC 20036 · (202) 223-4383 · dcmission@fsmembassy.fm',
+      address: '1016 16th Street NW, Suite 500, Washington, DC 20036 · (202) 223-4383 · dcmission@fsmembassy.fm',
     },
     {
       name: 'FSM Consulate, Honolulu',

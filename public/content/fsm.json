@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "formVersion": "500B",
-  "updatedAt": "2026-11-29",
+  "updatedAt": "2026-11-30",
   "requirements": [
     "Completed Form 500B (made by this app), signed in front of a notary",
     "Two identical passport photos (1 3/16 x 1 3/4 inches)",
@@ -41,7 +41,7 @@
     },
     {
       "name": "FSM Embassy, Washington, D.C.",
-      "address": "1725 N Street NW, Washington, DC 20036 · (202) 223-4383 · dcmission@fsmembassy.fm"
+      "address": "1016 16th Street NW, Suite 500, Washington, DC 20036 · (202) 223-4383 · dcmission@fsmembassy.fm"
     },
     {
       "name": "FSM Consulate, Honolulu",
