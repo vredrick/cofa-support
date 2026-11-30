@@ -10,7 +10,7 @@ export const DISCLAIMER =
 /** Footer links shared by the home page and the reading pages. */
 export function FooterLinks() {
   return (
-    <nav className="library-footer-links" aria-label="Site links">
+    <nav className="footer-links" aria-label="Site links">
       <a href={`${basePath}/`}>Home</a>
       <a href={`${basePath}/#forms`}>Web forms</a>
       <a href={`${basePath}/support/`}>Support</a>
@@ -19,30 +19,38 @@ export function FooterLinks() {
   );
 }
 
+/** Logo home link and the one big "Web forms" button, on every page. */
+export function SiteHeader() {
+  return (
+    <header className="site-header">
+      <div className="wrap">
+        <a href={`${basePath}/`} className="brand" aria-label="COFA Support home">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={`${basePath}/cofa-supports-logo.svg`} width="29" height="40" alt="" />
+          <span>COFA Support</span>
+        </a>
+        <nav aria-label="Main navigation">
+          <a className="header-button" href={`${basePath}/#forms`}>Web forms</a>
+        </nav>
+      </div>
+    </header>
+  );
+}
+
 /** Header, footer and reading width for plain content pages such as Privacy and Support. */
 export default function SitePage({ children }: { children: ReactNode }) {
   return (
-    <div className="forms-home">
+    <div className="site">
       <a href="#content" className="skip-link">Skip to content</a>
-      <header className="library-header">
-        <div className="library-header-inner">
-          <a href={`${basePath}/`} className="library-brand" aria-label="COFA Support home">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={`${basePath}/cofa-supports-logo.svg`} width="36" height="36" alt="" />
-            <span>COFA Support</span>
-          </a>
-          <nav className="site-nav" aria-label="Main navigation">
-            <a href={`${basePath}/`}>The app</a>
-            <a href={`${basePath}/#forms`}>Web forms</a>
-          </nav>
-        </div>
-      </header>
+      <SiteHeader />
       <main id="content" className="site-page-main" tabIndex={-1}>
         {children}
       </main>
-      <footer className="library-footer">
-        <p>{DISCLAIMER}</p>
-        <FooterLinks />
+      <footer className="site-footer">
+        <div className="wrap">
+          <p>{DISCLAIMER}</p>
+          <FooterLinks />
+        </div>
       </footer>
     </div>
   );

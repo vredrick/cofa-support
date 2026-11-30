@@ -28,6 +28,8 @@ export interface AppScreenshot {
   caption: string;
   /** Short label above the feature heading. */
   topic: string;
+  /** Section id that the home page's "What do you want to do?" buttons jump to. */
+  anchor?: string;
   /** What the feature does, in the listing's words. */
   body: string[];
   /**
@@ -49,6 +51,7 @@ export const APP_SCREENSHOTS: readonly AppScreenshot[] = [
     number: 2,
     caption: 'Fill out your passport application, step by step',
     topic: 'Passport',
+    anchor: 'passport',
     body: [
       'Fill out the application for your first FSM passport, a renewal, or a replacement for a passport that was lost, stolen, or damaged.',
       'Answer simple questions, one step at a time. Your answers save as you go, so you can stop and come back later.',
@@ -69,6 +72,7 @@ export const APP_SCREENSHOTS: readonly AppScreenshot[] = [
     number: 4,
     caption: 'Find your I-94 record with step-by-step help',
     topic: 'I-94',
+    anchor: 'i94',
     body: [
       'Your I-94 shows that you entered the U.S. legally. COFA Support opens the official U.S. CBP website inside the app and guides you through it.',
       'Tap to fill in your name, date of birth, and passport number, then save a copy of your I-94 on your iPhone to print or share.',
@@ -79,6 +83,7 @@ export const APP_SCREENSHOTS: readonly AppScreenshot[] = [
     number: 5,
     caption: 'Fill out your FSM voter registration',
     topic: 'Voting',
+    anchor: 'voting',
     body: [
       'Fill out the voter registration application. Pick your state and election district from the official list.',
       'Fill out the absentee ballot application for the March 2, 2027 FSM Congressional General Election. Requests for a ballot by mail must arrive by January 21, 2027.',

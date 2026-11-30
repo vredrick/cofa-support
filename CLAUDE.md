@@ -4,7 +4,9 @@
 
 The website mainly promotes the COFA Support iPhone app ("Made for FSM citizens living under COFA") and keeps the web forms as the second option for people without an iPhone: fill out a form, download, print, and sign. The site is an independent community tool and does not submit applications or renew passports. Keep the original logo in `public/cofa-supports-logo.svg`.
 
-The home page (`LandingPage.tsx`) is app-first: a hero, six feature rows with App Store screenshot slots, "Made for your phone", then the web forms at `#forms` (the election pages link back there). Its words, screenshot captions and order, the App Store link and the badge rules live in `src/data/app.ts`; keep them in step with the app's App Store listing (`docs/app-store-listing.md` in the app repo). Say "passport application", not "Form 500B", in headings. The app is FSM only. Never fill a screenshot slot with a mock-up or generated image. The site makes no third-party requests: fonts are self-hosted by `next/font` and icons are inline SVG (`src/components/Icon.tsx`).
+The home page (`LandingPage.tsx`) is app-first: a hero, a "What do you want to do?" section with three big buttons that jump to the passport, I-94 and voting sections, six feature rows with App Store screenshot slots, "Made for your phone", then the web forms at `#forms` (the election pages link back there). Its words, screenshot captions and order, the App Store link and the badge rules live in `src/data/app.ts`; keep them in step with the app's App Store listing (`docs/app-store-listing.md` in the app repo). Say "passport application", not "Form 500B", in headings. The app is FSM only. Never fill a screenshot slot with a mock-up or generated image. The site makes no third-party requests: fonts are self-hosted by `next/font` and icons are inline SVG (`src/components/Icon.tsx`).
+
+The home page and the reading pages (Privacy, Support) use the owner's "Option C · Bold" look: the system font at very large sizes, near-black (`#0b1218`) on white and white on brand blue (`#1b4f72`), 3px outlines, and tap targets of 48px or more. Its styles are the `.site` block at the end of `globals.css`; `SiteHeader` and the footer live in `SitePage.tsx`. The passport wizard keeps its Tailwind styles.
 
 The web form catalog is `src/data/forms.ts`; `LandingPage.tsx` renders it as three simple form rows. Passport Form 500B uses the existing React wizard at `?form=passport`. The election fillers at `public/elections/?form=registration` and `?form=absentee` reuse the supplied templates and field coordinates. Their answers, signatures and optional document copies stay in memory. Print-and-sign remains the default; Draw mode adds a signature and date. Signed registrations for all four FSM states offer an email packet with optional document merging, defaulting to separate attachments. Use National Election Office wording, one residence explanation, and preserve the office guidance supplied by email; see README.md for attribution and submission rules. The election PDF library is copied from the locked npm dependency by `script/prepare-static.mjs` before development and builds. Read README.md for current setup, source links, and instructions for adding forms.
 
@@ -54,12 +56,13 @@ cofa-support/
 │   ├── app/
 │   │   ├── layout.tsx        # Root layout (Public Sans + DM Serif Display + Space Mono fonts, metadata)
 │   │   ├── page.tsx          # Home page: view toggle (landing/wizard), navigation state
-│   │   ├── globals.css       # Tailwind directives + component classes (btn, card, form-input) + landing page styles (nav-pill, feature-card, step-card, etc.)
+│   │   ├── globals.css       # Tailwind directives + component classes (btn, card, form-input) + the `.site` styles for the home and reading pages
 │   │   ├── favicon.ico
 │   │   └── fonts/            # Geist font files (woff, legacy — not currently used)
 │   ├── components/
 │   │   ├── Icon.tsx          # Inline SVG icons (replaces the Material Symbols font)
-│   │   ├── LandingPage.tsx   # App-first home page: hero, feature rows with screenshot slots, web forms (#forms), footer
+│   │   ├── LandingPage.tsx   # App-first home page: hero, "What do you want to do?", feature rows with screenshot slots, web forms (#forms)
+│   │   ├── SitePage.tsx      # SiteHeader, footer, disclaimer; wraps the Privacy and Support pages
 │   │   ├── Sidebar.tsx       # Desktop sidebar nav (w-80) + right-side mobile drawer (step tracking only)
 │   │   ├── MobileHeader.tsx  # Sticky mobile header: back arrow (left), title, step badge + hamburger (right)
 │   │   ├── PrivacyNotice.tsx # Dismissible privacy banner with Material Symbol icon
@@ -291,6 +294,6 @@ This is a small project with a flat structure. The key files to understand are:
 | `src/lib/validation.ts` | Validation rules — defines what is required and format constraints |
 | `src/components/steps/` | Individual wizard steps — the UI for data entry |
 | `src/components/ui/` | Reusable form components — shared across all steps |
-| `src/app/globals.css` | Tailwind component classes + landing page styles + slide-in-right animation |
+| `src/app/globals.css` | Tailwind component classes, the `.site` styles for the home and reading pages, slide-in-right animation |
 | `next.config.mjs` | Static export config (no base path; served from cofasupport.com) |
 | `.github/workflows/deploy.yml` | GitHub Actions workflow — auto-deploys to GitHub Pages on push to main |
