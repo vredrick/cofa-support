@@ -1,37 +1,3 @@
-export type NationStatus = 'available' | 'coming-soon';
-
-export interface NationInfo {
-  id: string;
-  name: string;
-  fullName: string;
-  status: NationStatus;
-  passportImage: string;
-}
-
-export const NATIONS: NationInfo[] = [
-  {
-    id: 'fsm',
-    name: 'FSM',
-    fullName: 'Federated States of Micronesia',
-    status: 'available',
-    passportImage: '/passport-fsm.webp',
-  },
-  {
-    id: 'rmi',
-    name: 'RMI',
-    fullName: 'Republic of the Marshall Islands',
-    status: 'coming-soon',
-    passportImage: '/passport-rmi.png',
-  },
-  {
-    id: 'palau',
-    name: 'Palau',
-    fullName: 'Republic of Palau',
-    status: 'coming-soon',
-    passportImage: '/passport-palau.png',
-  },
-];
-
 // Keep identical to public/content/fsm.json, which the iOS app fetches as its content
 // update. nations.test.ts fails if the two drift apart.
 export const FSM_PASSPORT_INFO = {

@@ -16,7 +16,7 @@ export default function PrivacyPage() {
         This policy covers the COFA Support website and the COFA Support app for iPhone. COFA Support is a free tool
         that helps FSM citizens fill out forms and make a PDF to print.
       </p>
-      <p className="site-page-meta">Effective date: November 28, 2026</p>
+      <p className="site-page-meta">Effective date: November 30, 2026</p>
 
       <div className="site-page-summary">
         <h2>The short version</h2>
@@ -41,15 +41,15 @@ export default function PrivacyPage() {
         </p>
         <h3>No analytics or cookies</h3>
         <p>The website has no analytics, no ads, and no tracking cookies. It does not keep anything about you between visits.</p>
-        <h3>Hosting and icons</h3>
+        <h3>Hosting</h3>
         <p>
           The website is hosted on GitHub Pages. Like most web hosts, GitHub may record basic technical details, such as
           your IP address, when your browser loads a page. See{' '}
           <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub&apos;s privacy statement</a>.
         </p>
         <p>
-          Some icons on the website load from Google Fonts. Your browser asks Google for the icon file, so Google can see
-          your IP address. Your form answers are never part of that request.
+          The website&apos;s fonts and icons come from cofasupport.com itself. Pages do not load anything from other
+          websites unless you follow a link.
         </p>
         <h3>Sharing and email</h3>
         <p>

@@ -7,11 +7,12 @@ export const ISSUES_URL = 'https://github.com/vredrick/cofa-support/issues';
 export const DISCLAIMER =
   'COFA Support is an independent tool. It is not affiliated with, endorsed by, or operated by the Government of the Federated States of Micronesia or any government agency.';
 
-/** Footer links shared by the form library and the reading pages. */
+/** Footer links shared by the home page and the reading pages. */
 export function FooterLinks() {
   return (
     <nav className="library-footer-links" aria-label="Site links">
-      <a href={`${basePath}/`}>Forms</a>
+      <a href={`${basePath}/`}>Home</a>
+      <a href={`${basePath}/#forms`}>Web forms</a>
       <a href={`${basePath}/support/`}>Support</a>
       <a href={`${basePath}/privacy/`}>Privacy policy</a>
     </nav>
@@ -31,7 +32,8 @@ export default function SitePage({ children }: { children: ReactNode }) {
             <span>COFA Support</span>
           </a>
           <nav className="site-nav" aria-label="Main navigation">
-            <a href={`${basePath}/`}>All forms</a>
+            <a href={`${basePath}/`}>The app</a>
+            <a href={`${basePath}/#forms`}>Web forms</a>
           </nav>
         </div>
       </header>

@@ -1,10 +1,12 @@
 'use client';
 
 import { FORMS } from '@/data/forms';
-import { FooterLinks } from '@/components/SitePage';
+import { APP_FACTS, APP_SCREENSHOTS, APP_STORE_BADGE, APP_STORE_URL, type AppScreenshot } from '@/data/app';
+import { DISCLAIMER, FooterLinks } from '@/components/SitePage';
 
 interface LandingPageProps { onStartApplication: () => void; }
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH || '';
+const I94_URL = 'https://i94.cbp.dhs.gov/';
 
 function DocumentIcon() {
   return (
@@ -15,10 +17,71 @@ function DocumentIcon() {
   );
 }
 
+function PhoneIcon() {
+  return (
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
+      <rect x="6" y="2.5" width="12" height="19" rx="3" />
+      <path d="M10.5 18.5h3" />
+    </svg>
+  );
+}
+
+function CheckIcon() {
+  return (
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="m5 12.5 4.5 4.5L19 7.5" />
+    </svg>
+  );
+}
+
+/**
+ * Apple's badge only once the app is live (Apple: it must link to the App Store page). Until
+ * then, plain text that does not imitate the badge.
+ */
+function AppStoreStatus() {
+  if (APP_STORE_URL) {
+    return (
+      <a className="store-badge" href={APP_STORE_URL}>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={`${basePath}${APP_STORE_BADGE}`} alt="Download on the App Store" height="54" />
+      </a>
+    );
+  }
+  return (
+    <p className="store-soon">
+      <PhoneIcon />
+      <span>Coming soon to the App Store</span>
+    </p>
+  );
+}
+
+/** A real app screenshot, or a marked slot until one is supplied. Never a mock-up. */
+function ScreenshotSlot({ shot }: { shot: AppScreenshot }) {
+  if (shot.src) {
+    return (
+      <figure className="shot">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={`${basePath}${shot.src}`} alt={`COFA Support app screen: ${shot.caption}`} width="1320" height="2868" loading="lazy" />
+      </figure>
+    );
+  }
+  return (
+    <figure className="shot shot-placeholder" data-screenshot-slot={shot.number}>
+      <div className="shot-frame">
+        <span className="shot-number">Screenshot {shot.number} of {APP_SCREENSHOTS.length}</span>
+        <span className="shot-caption">{shot.caption}</span>
+        <span className="shot-note">App screenshot coming soon</span>
+      </div>
+    </figure>
+  );
+}
+
 export default function LandingPage({ onStartApplication }: LandingPageProps) {
+  const [hero, ...features] = APP_SCREENSHOTS;
+
   return (
     <div className="forms-home">
-      <a href="#forms" className="skip-link">Skip to forms</a>
+      <a href="#app" className="skip-link">Skip to content</a>
       <header className="library-header">
         <div className="library-header-inner">
           <a href={`${basePath}/`} className="library-brand" aria-label="COFA Support home">
@@ -26,42 +89,112 @@ export default function LandingPage({ onStartApplication }: LandingPageProps) {
             <img src={`${basePath}/cofa-supports-logo.svg`} width="36" height="36" alt="" />
             <span>COFA Support</span>
           </a>
-          <nav aria-label="Main navigation"><a href="#forms">Forms</a><a href="#how-it-works">How it works</a></nav>
+          <nav className="site-nav" aria-label="Main navigation">
+            <a href="#forms">Web forms</a>
+            <a href={`${basePath}/support/`}>Support</a>
+          </nav>
         </div>
       </header>
-      <main className="library-main">
-        <section className="library-intro" aria-labelledby="page-title">
-          <h1 id="page-title">Your forms. Ready to print.</h1>
-          <p className="library-description">Choose a form, fill it out on your phone or computer, and download a PDF to print and sign.</p>
-          <p className="library-audience">For FSM citizens. Free to use. No account needed.</p>
+
+      <main id="app" tabIndex={-1}>
+        <section className="hero" aria-labelledby="page-title">
+          <div className="hero-inner">
+            <div className="hero-text">
+              <p className="hero-eyebrow">{hero.topic}</p>
+              <h1 id="page-title">{hero.caption}</h1>
+              <p className="hero-lead">
+                Fill out your FSM passport application on your iPhone, find your I-94 record with step-by-step help, and
+                make a PDF that is ready to print and sign.
+              </p>
+              <AppStoreStatus />
+              <ul className="hero-facts" aria-label="At a glance">
+                <li>Free</li>
+                <li>No account</li>
+                <li>Forms work offline</li>
+              </ul>
+              <p className="hero-web">
+                No iPhone? <a href="#forms">Fill out the form in your browser</a>.
+              </p>
+            </div>
+            <ScreenshotSlot shot={hero} />
+          </div>
         </section>
-        <section id="forms" aria-labelledby="forms-title" tabIndex={-1}>
-          <div className="library-list-heading"><h2 id="forms-title">Choose a form</h2><span>{FORMS.length} forms available</span></div>
-          <ul className="library-list">
-            {FORMS.map((form) => (
-              <li key={form.id} className="library-row">
-                <div className="library-document"><DocumentIcon /></div>
-                <div className="library-form-info"><h3>{form.title}</h3><p>{form.description}</p></div>
-                <span className="library-category">{form.category}</span>
-                {form.id === 'passport' ? (
-                  <button type="button" className="library-fill" onClick={onStartApplication} aria-label={`Fill form: ${form.title}`}>Fill form <span aria-hidden="true">→</span></button>
-                ) : (
-                  <a className="library-fill" href={`${basePath}${form.href}`} aria-label={`Fill form: ${form.title}`}>Fill form <span aria-hidden="true">→</span></a>
-                )}
-              </li>
-            ))}
-          </ul>
-          <p className="library-more">More forms will be added here over time.</p>
+
+        <section className="features" aria-labelledby="features-title">
+          <h2 id="features-title" className="sr-only">What the app does</h2>
+          {features.map((shot) => (
+            <article
+              key={shot.number}
+              className={`feature${shot.topic === 'Privacy' ? ' feature-privacy' : ''}`}
+              aria-labelledby={`feature-${shot.number}`}
+            >
+              <div className="feature-inner">
+                <div className="feature-text">
+                  <p className="feature-topic">{shot.topic}</p>
+                  <h3 id={`feature-${shot.number}`}>{shot.caption}</h3>
+                  {shot.body.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+                  {shot.topic === 'Privacy' && (
+                    <p>
+                      Anonymous usage counts help improve the app. They never include what you type. Read the{' '}
+                      <a href={`${basePath}/privacy/`}>privacy policy</a>.
+                    </p>
+                  )}
+                </div>
+                <ScreenshotSlot shot={shot} />
+              </div>
+            </article>
+          ))}
         </section>
-        <section id="how-it-works" className="library-how" aria-label="How it works">
-          <ol>{['Choose your form', 'Fill in your details', 'Download & print'].map((step, i) => (
-            <li key={step}><span className="library-step">{i + 1}</span><span>{step}</span>{i < 2 && <span className="library-next" aria-hidden="true">⟶</span>}</li>
-          ))}</ol>
+
+        <section className="app-facts" aria-labelledby="facts-title">
+          <div className="app-facts-inner">
+            <h2 id="facts-title">Made for your phone</h2>
+            <ul>
+              {APP_FACTS.map((fact) => (
+                <li key={fact}><CheckIcon /><span>{fact}</span></li>
+              ))}
+            </ul>
+            <div className="submit-note">
+              <h3>You submit the form yourself</h3>
+              <p>
+                The app prepares your form. It does not send anything to any government office for you. Sign the printed
+                form and submit it to the right office, following that office&apos;s instructions.
+              </p>
+            </div>
+            <AppStoreStatus />
+          </div>
+        </section>
+
+        <section id="forms" className="web-forms" aria-labelledby="forms-title" tabIndex={-1}>
+          <div className="web-forms-inner">
+            <h2 id="forms-title">No iPhone? Fill out the form in your browser</h2>
+            <p className="web-forms-lead">
+              On an Android phone or a computer, use the web forms. They make the same PDF as the app. Your answers stay
+              in your browser and are not saved, so download your PDF before you leave the page.
+            </p>
+            <ul className="library-list">
+              {FORMS.map((form) => (
+                <li key={form.id} className="library-row">
+                  <div className="library-document"><DocumentIcon /></div>
+                  <div className="library-form-info"><h3>{form.title}</h3><p>{form.description}</p></div>
+                  <span className="library-category">{form.category}</span>
+                  {form.id === 'passport' ? (
+                    <button type="button" className="library-fill" onClick={onStartApplication} aria-label={`Fill form: ${form.title}`}>Fill form <span aria-hidden="true">→</span></button>
+                  ) : (
+                    <a className="library-fill" href={`${basePath}${form.href}`} aria-label={`Fill form: ${form.title}`}>Fill form <span aria-hidden="true">→</span></a>
+                  )}
+                </li>
+              ))}
+            </ul>
+            <p className="web-forms-note">
+              Need your I-94 record? Get it free on the official <a href={I94_URL}>U.S. CBP I-94 website</a>.
+            </p>
+          </div>
         </section>
       </main>
+
       <footer className="library-footer">
-        <p>COFA Support is an independent community tool. Forms are prepared here; you submit them to the relevant office.</p>
-        <p>Your answers stay in your browser.</p>
+        <p>{DISCLAIMER}</p>
         <FooterLinks />
       </footer>
     </div>

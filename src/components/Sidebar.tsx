@@ -1,5 +1,7 @@
 'use client';
 
+import Icon from '@/components/Icon';
+
 interface SidebarProps {
   currentStep: number;
   completedSteps: Set<number>;
@@ -71,8 +73,8 @@ export default function Sidebar({
             }}
             className="flex items-center gap-1 mt-3 px-3 py-2 text-sm font-semibold text-ocean bg-ocean/5 hover:bg-ocean/10 border border-ocean/15 rounded-lg transition-all duration-200"
           >
-            <span className="material-symbols-outlined text-[18px]">home</span>
-            All forms
+            <Icon name="home" size={18} />
+            Home
           </button>
         )}
       </div>
@@ -107,9 +109,7 @@ export default function Sidebar({
                       : 'text-gray-400 cursor-default'
                   }`}
                 >
-                  <span className="material-symbols-outlined text-[22px]">
-                    {completed && !active ? 'check_circle' : item.icon}
-                  </span>
+                  <Icon name={completed && !active ? 'check_circle' : item.icon} size={22} />
                   <span className="font-semibold text-sm">{item.label}</span>
                 </button>
               </li>
@@ -125,7 +125,7 @@ export default function Sidebar({
           download="FSM-Form-500B.pdf"
           className="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-ocean hover:bg-ocean/5 transition-all duration-200"
         >
-          <span className="material-symbols-outlined text-[22px]">download</span>
+          <Icon name="download" size={22} />
           Download Blank Form
         </a>
       </div>
@@ -133,7 +133,7 @@ export default function Sidebar({
       {/* Footer */}
       <div className="p-4 border-t border-ocean/8">
         <div className="flex items-center gap-2 text-xs text-muted">
-          <span className="material-symbols-outlined text-[16px]">shield_lock</span>
+          <Icon name="shield_lock" size={16} />
           <span>All data stays in your browser</span>
         </div>
       </div>
@@ -161,7 +161,7 @@ export default function Sidebar({
               className="absolute top-4 right-4 z-10 p-1 text-muted hover:text-ink"
               aria-label="Close menu"
             >
-              <span className="material-symbols-outlined">close</span>
+              <Icon name="close" size={24} />
             </button>
             {sidebarContent}
           </aside>

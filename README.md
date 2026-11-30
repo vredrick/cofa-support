@@ -42,7 +42,8 @@ GITHUB_PAGES=true npm run build
 ## Key files
 
 - `src/data/forms.ts`: homepage form catalog.
-- `src/components/LandingPage.tsx`: simple form library.
+- `src/components/LandingPage.tsx`: app-first home page, with the web forms in its `#forms` section.
+- `src/data/app.ts`: home page copy, App Store link (null until the app is live) and screenshot slots.
 - `src/app/page.tsx`: homepage and passport wizard, including `?form=passport` links.
 - `src/components/Wizard.tsx` and `src/lib/pdf-filler.ts`: existing passport questions and PDF mapping.
 - `public/elections/definitions.mjs`: fields and original coordinate mapping from the supplied election tool.

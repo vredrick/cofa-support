@@ -1,5 +1,7 @@
 'use client';
 
+import Icon from '@/components/Icon';
+
 import { useState } from 'react';
 import { PassportType, ValidationErrors } from '@/types/form';
 import { validatePassportType } from '@/lib/validation';
@@ -49,13 +51,11 @@ export default function PassportTypeStep({ value, onChange, onNext }: PassportTy
                 : 'border-ocean/10 bg-white shadow-card hover:shadow-card-hover hover:-translate-y-0.5'
             }`}
           >
-            <span
-              className={`material-symbols-outlined text-[48px] mb-3 ${
-                value === option.value ? 'text-ocean' : 'text-muted'
-              }`}
-            >
-              {option.icon}
-            </span>
+            <Icon
+              name={option.icon}
+              size={48}
+              className={`mb-3 ${value === option.value ? 'text-ocean' : 'text-muted'}`}
+            />
             <span className={`text-lg font-bold ${value === option.value ? 'text-ocean' : 'text-ink'}`}>
               {option.label}
             </span>

@@ -1,5 +1,7 @@
 'use client';
 
+import Icon from '@/components/Icon';
+
 const STEP_NAMES = ['Type', 'Applicant', 'Father', 'Mother', 'Review'];
 
 interface MobileHeaderProps {
@@ -37,7 +39,7 @@ export default function MobileHeader({ currentStep, onToggleSidebar, onBackToLan
             className="p-1 hover:bg-white/10 rounded-lg transition-colors focus:outline-none focus:ring-2 focus:ring-gold-focus"
             aria-label="Open navigation menu"
           >
-            <span className="material-symbols-outlined text-[24px]">menu</span>
+            <Icon name="menu" size={24} />
           </button>
         </div>
       </div>
