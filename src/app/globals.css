@@ -203,31 +203,8 @@ body {
 .eyebrow img { width: 52px; height: 52px; border-radius: 12px; box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.35); }
 .site .hero h1 { margin-top: 26px; font-size: 84px; line-height: 1; letter-spacing: -0.03em; font-weight: 800; text-wrap: balance; }
 .lead { margin-top: 28px; font-size: 26px; line-height: 1.45; color: #e3edf5; max-width: 26em; }
-.store-soon { display: inline-flex; align-items: center; gap: 12px; margin-top: 36px; min-height: 68px; padding: 0 28px; border-radius: 16px; background: #fff; color: var(--brand-deep); font-weight: 800; font-size: 22px; }
-.store-badge { display: inline-block; margin-top: 36px; border-radius: 10px; }
-.store-badge img { display: block; height: 60px; width: auto; }
-.signup { margin-top: 36px; max-width: 34em; padding: 28px; border-radius: 22px; background: #fff; color: var(--ink); }
-.signup-soon { display: flex; align-items: center; gap: 10px; font-size: 18px; font-weight: 800; color: var(--brand); }
-.site .signup h2 { margin-top: 8px; font-size: 30px; line-height: 1.15; letter-spacing: -0.015em; font-weight: 800; text-wrap: balance; }
-.signup-form { margin-top: 20px; }
-.signup-form fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
-.signup-form label { display: block; font-size: 19px; font-weight: 700; }
-.signup-row { display: flex; gap: 12px; margin-top: 8px; }
-.signup-row input { flex: 1 1 auto; min-width: 0; min-height: 60px; padding: 0 16px; border-radius: 14px; border: 3px solid var(--ink); background: #fff; color: var(--ink); font: inherit; font-size: 20px; }
-.signup-row input[aria-invalid] { border-color: #b3261e; }
-.signup-row button { flex: none; min-height: 60px; padding: 0 24px; border: 0; border-radius: 14px; background: var(--brand); color: #fff; font: inherit; font-size: 20px; font-weight: 800; cursor: pointer; }
-.signup-row button:hover { background: var(--brand-deep); }
-.signup-row button[aria-disabled], .signup-form fieldset:disabled button { background: #5b7a90; cursor: default; }
-.signup-form fieldset:disabled input { background: var(--surface); }
-.signup-trap { position: absolute; left: -10000px; top: auto; width: 1px; height: 1px; overflow: hidden; }
-.signup-status { font-size: 19px; font-weight: 700; color: var(--brand-deep); }
-.signup-status:not(:empty) { margin-top: 14px; }
-.signup-status.is-problem { color: #b3261e; }
-.signup-status.is-done { margin-top: 18px; padding: 16px 18px; border-radius: 14px; border: 3px solid var(--brand); background: #e7eff5; color: var(--ink); }
+.store-soon { text-decoration: none; display: inline-flex; align-items: center; gap: 12px; margin-top: 36px; min-height: 68px; padding: 0 28px; border-radius: 16px; background: #fff; color: var(--brand-deep); font-weight: 800; font-size: 22px; }
 /* The card is white, so focus rings go back to ink from the hero's gold. */
-.site .hero .signup :focus-visible { outline-color: var(--ink); }
-.signup-status:focus { outline: none; }
-.signup-status.is-done:focus-visible { outline: 4px solid var(--ink); outline-offset: 4px; }
 .site .facts3 { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 24px; font-size: 22px; font-weight: 800; color: var(--gold-hi); }
 .facts3 li { display: inline-flex; align-items: center; gap: 8px; }
 .webnote { margin-top: 26px; font-size: 20px; }
@@ -275,7 +252,6 @@ body {
 .site .submit-note h3 { font-size: 28px; font-weight: 800; color: var(--gold-text); }
 .submit-note p { color: var(--body); }
 .app-facts .store-soon { margin-top: 0; background: var(--brand); color: #fff; }
-.app-facts .store-badge { margin-top: 0; }
 
 /* Web forms */
 .web-forms { padding-block: 96px; background: var(--surface); }
@@ -337,10 +313,6 @@ body {
   .lead { font-size: 21px; }
   .store-soon { display: flex; width: 100%; justify-content: center; gap: 10px; font-size: 19px; padding: 0 12px; letter-spacing: -0.01em; }
   .site .facts3 { font-size: 20px; }
-  .signup { padding: 20px; }
-  .site .signup h2 { font-size: 25px; }
-  .signup-row { flex-direction: column; }
-  .signup-row button { width: 100%; }
   .choose, .feature, .app-facts, .web-forms { padding-block: 56px; }
   .site .choose h2, .site .feature h2, .site .app-facts h2, .site .web-forms h2 { font-size: 36px; }
   .site .tiles { grid-template-columns: minmax(0, 1fr); gap: 14px; }

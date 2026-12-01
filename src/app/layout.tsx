@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import { Public_Sans, DM_Serif_Display, Space_Mono } from 'next/font/google';
-import { APP_STORE_ID, APP_STORE_URL } from '@/data/app';
+import { APP_STORE_ID } from '@/data/app';
 import './globals.css';
 
 const publicSans = Public_Sans({
@@ -29,8 +29,8 @@ export const metadata: Metadata = {
   title: 'COFA Support | FSM passport, I-94 and voting forms on your iPhone',
   description: DESCRIPTION,
   openGraph: { title: 'COFA Support', description: DESCRIPTION, url: '/', siteName: 'COFA Support', type: 'website' },
-  // Safari's Smart App Banner, only once the app is live on the App Store.
-  ...(APP_STORE_URL ? { itunes: { appId: APP_STORE_ID } } : {}),
+  // Safari's Smart App Banner.
+  itunes: { appId: APP_STORE_ID },
 };
 
 export const viewport: Viewport = {
