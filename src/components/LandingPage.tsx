@@ -2,9 +2,8 @@
 
 import type { ReactNode } from 'react';
 import { FORMS } from '@/data/forms';
-import { APP_FACTS, APP_SCREENSHOTS, APP_STORE_BADGE, APP_STORE_URL, type AppScreenshot } from '@/data/app';
+import { APP_FACTS, APP_SCREENSHOTS, APP_STORE_URL, type AppScreenshot } from '@/data/app';
 import { DISCLAIMER, FooterLinks, SiteHeader } from '@/components/SitePage';
-import ReleaseSignup from '@/components/ReleaseSignup';
 
 interface LandingPageProps { onStartApplication: () => void; }
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH || '';
@@ -36,23 +35,15 @@ const TASKS = [
 ] as const;
 
 /**
- * Apple's badge only once the app is live (Apple: it must link to the App Store page). Until
- * then, plain text that does not imitate the badge.
+ * The App Store link, as a plain text button. It does not imitate Apple's badge; the official
+ * badge file can replace it (see APP_STORE_URL in src/data/app.ts).
  */
 function AppStoreStatus() {
-  if (APP_STORE_URL) {
-    return (
-      <a className="store-badge" href={APP_STORE_URL}>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={`${basePath}${APP_STORE_BADGE}`} alt="Download on the App Store" height="60" />
-      </a>
-    );
-  }
   return (
-    <p className="store-soon">
+    <a className="store-soon" href={APP_STORE_URL}>
       <PhoneIcon />
-      <span>Coming soon to the App Store</span>
-    </p>
+      <span>Get it free on the App Store</span>
+    </a>
   );
 }
 
@@ -116,7 +107,7 @@ export default function LandingPage({ onStartApplication }: LandingPageProps) {
                 Fill out your FSM passport application, get your I-94 record, and prepare FSM election forms on your
                 iPhone. Print, sign, and send.
               </p>
-              {APP_STORE_URL ? <AppStoreStatus /> : <ReleaseSignup />}
+              <AppStoreStatus />
               <ul className="facts3" aria-label="At a glance">
                 <li><CheckIcon />Free</li>
                 <li><CheckIcon />No account</li>

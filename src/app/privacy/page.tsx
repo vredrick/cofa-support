@@ -41,13 +41,8 @@ export default function PrivacyPage() {
         </p>
         <h3>No analytics or cookies</h3>
         <p>
-          The website has no analytics, no ads, and no tracking cookies. Apart from the release email sign-up below, it
-          does not keep anything about you between visits.
-        </p>
-        <h3>Release email</h3>
-        <p>
-          If you sign up for the release email, your address is stored with our hosting provider (Vercel) and used to
-          tell you when the app is out.
+          The website has no analytics, no ads, and no tracking cookies. It does not keep anything about you between
+          visits.
         </p>
         <h3>Hosting</h3>
         <p>
@@ -173,7 +168,7 @@ export default function PrivacyPage() {
         </p>
         <h3>On the website</h3>
         <p>
-          Apart from a release email sign-up, the website keeps nothing. Close the page to clear your answers. Delete any PDF
+          The website keeps nothing. Close the page to clear your answers. Delete any PDF
           you downloaded from your device yourself.
         </p>
       </section>
@@ -181,9 +176,8 @@ export default function PrivacyPage() {
       <section aria-labelledby="children">
         <h2 id="children">Children</h2>
         <p>
-          COFA Support is not made for children under 13. Apart from an email address someone chooses to give for the
-          release email, we do not ask for or collect personal information, and we do not knowingly collect it from
-          children.
+          COFA Support is not made for children under 13. We do not ask for or collect personal information, and we do
+          not knowingly collect it from children.
         </p>
       </section>
 

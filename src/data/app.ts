@@ -5,29 +5,16 @@
  */
 
 /**
- * The app's App Store page. Leave it null until the app is live: the home page then says
- * "Coming soon to the App Store" as plain text. Apple's badge may only link to a live App
- * Store page, so the badge appears only once this is set.
- *
- * When it goes live:
- * 1. Set this to the App Store link, for example https://apps.apple.com/app/id6814632860
- * 2. Download the official "Download on the App Store" badge (black, US English, SVG) from
- *    Apple's App Store Marketing Tools (https://toolbox.marketingtools.apple.com) and save it,
- *    unchanged, as public/app-store-badge.svg. Do not redraw, recolour or crop it.
+ * The app's App Store page (live since 2026-12-01). The home page links to it with a plain text
+ * button. Apple's official badge may replace that button: download "Download on the App Store"
+ * (black, US English, SVG) from Apple's App Store Marketing Tools
+ * (https://toolbox.marketingtools.apple.com), save it unchanged as public/app-store-badge.svg,
+ * and render it in AppStoreStatus. Do not redraw, recolour or crop it.
  */
-export const APP_STORE_URL: string | null = null;
+export const APP_STORE_URL = 'https://apps.apple.com/app/id6814632860';
 
-/** App Store Connect app ID, used for Safari's Smart App Banner once the app is live. */
+/** App Store Connect app ID, used for Safari's Smart App Banner. */
 export const APP_STORE_ID = '6814632860';
-
-export const APP_STORE_BADGE = '/app-store-badge.svg';
-
-/**
- * The site's own "email me when it's out" service (Vercel). It accepts POST JSON
- * {email, website}, where website is a honeypot, and allows only the cofasupport.com origins.
- * The home page shows the sign-up form while APP_STORE_URL is null.
- */
-export const RELEASE_SIGNUP_URL = 'https://signup.cofasupport.com/api/subscribe';
 
 export interface AppScreenshot {
   /** Matches the App Store screenshot order. */
