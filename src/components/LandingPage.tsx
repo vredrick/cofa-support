@@ -4,6 +4,7 @@ import type { ReactNode } from 'react';
 import { FORMS } from '@/data/forms';
 import { APP_FACTS, APP_SCREENSHOTS, APP_STORE_BADGE, APP_STORE_URL, type AppScreenshot } from '@/data/app';
 import { DISCLAIMER, FooterLinks, SiteHeader } from '@/components/SitePage';
+import ReleaseSignup from '@/components/ReleaseSignup';
 
 interface LandingPageProps { onStartApplication: () => void; }
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH || '';
@@ -115,7 +116,7 @@ export default function LandingPage({ onStartApplication }: LandingPageProps) {
                 Fill out your FSM passport application, get your I-94 record, and prepare FSM election forms on your
                 iPhone. Print, sign, and send.
               </p>
-              <AppStoreStatus />
+              {APP_STORE_URL ? <AppStoreStatus /> : <ReleaseSignup />}
               <ul className="facts3" aria-label="At a glance">
                 <li><CheckIcon />Free</li>
                 <li><CheckIcon />No account</li>
