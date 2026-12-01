@@ -95,7 +95,9 @@ export default function PrivacyPage() {
         </p>
         <p>
           <strong>2. Check for app updates.</strong> To get fixes to the app itself, the app asks Expo, the service the app
-          is built with, for a newer version. That request includes the app version, the iOS version, and a random ID that
+          is built with, for a newer version. This check goes to Expo&apos;s update service (expo.dev) and sends none of
+          your answers or personal details, only technical information such as the app version and iOS version. That
+          request includes the app version, the iOS version, and a random ID that
           Expo makes for this install of the app, so it can count installs. After a crash, the next request also includes
           the error message. The random ID is not your name, your Apple ID, or your device&apos;s advertising ID, and we do
           not link it to you. See{' '}
