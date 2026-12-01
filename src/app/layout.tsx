@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import { Public_Sans, DM_Serif_Display, Space_Mono } from 'next/font/google';
+import { APP_STORE_ID, APP_STORE_URL } from '@/data/app';
 import './globals.css';
 
 const publicSans = Public_Sans({
@@ -20,9 +21,16 @@ const spaceMono = Space_Mono({
   variable: '--font-mono',
 });
 
+const DESCRIPTION =
+  'A free iPhone app made for FSM citizens living under COFA. Fill out your FSM passport application, get your I-94 record, and prepare FSM election forms. Print, sign, and send. No iPhone? Use the web forms.';
+
 export const metadata: Metadata = {
-  title: 'COFA Support | Fill and print FSM forms',
-  description: 'Free form-filling tools for FSM citizens. Choose a passport or election form, fill in your details, and download a PDF to print and sign.',
+  metadataBase: new URL('https://cofasupport.com'),
+  title: 'COFA Support | FSM passport, I-94 and voting forms on your iPhone',
+  description: DESCRIPTION,
+  openGraph: { title: 'COFA Support', description: DESCRIPTION, url: '/', siteName: 'COFA Support', type: 'website' },
+  // Safari's Smart App Banner, only once the app is live on the App Store.
+  ...(APP_STORE_URL ? { itunes: { appId: APP_STORE_ID } } : {}),
 };
 
 export const viewport: Viewport = {
@@ -37,13 +45,6 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <head>
-        {/* eslint-disable-next-line @next/next/no-page-custom-font, @next/next/google-font-display */}
-        <link
-          rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=swap"
-        />
-      </head>
       <body className={`${publicSans.variable} ${dmSerif.variable} ${spaceMono.variable} ${publicSans.className}`}>{children}</body>
     </html>
   );

@@ -1,5 +1,7 @@
 'use client';
 
+import Icon from '@/components/Icon';
+
 import { useState, useEffect, useRef } from 'react';
 import { FormData, Address, PreviousPassportInfo } from '@/types/form';
 import { fillPassportPdf, generateFilename, downloadPdf } from '@/lib/pdf-filler';
@@ -27,7 +29,7 @@ function Section({ title, onEdit, children }: { title: string; onEdit: () => voi
       <div className="flex items-center justify-between">
         <h3 className="card-title">{title}</h3>
         <button type="button" onClick={onEdit} className="flex items-center gap-1 text-sm font-semibold text-ocean hover:text-ocean-light transition-colors">
-          <span className="material-symbols-outlined text-[16px]">edit</span>
+          <Icon name="edit" size={16} />
           Edit
         </button>
       </div>
@@ -180,14 +182,14 @@ export default function ReviewStep({ data, onEdit, onBack }: ReviewStepProps) {
           <div className="flex flex-col sm:flex-row gap-3">
             <button type="button" onClick={handleDownload} className="btn-primary flex-1">
               <span className="flex items-center justify-center gap-2">
-                <span className="material-symbols-outlined text-[20px]">download</span>
+                <Icon name="download" size={20} />
                 Download PDF
               </span>
             </button>
             {shareSupported && (
               <button type="button" onClick={handleShare} className="btn-secondary flex-1">
                 <span className="flex items-center justify-center gap-2">
-                  <span className="material-symbols-outlined text-[20px]">share</span>
+                  <Icon name="share" size={20} />
                   Share PDF
                 </span>
               </button>
@@ -265,7 +267,7 @@ export default function ReviewStep({ data, onEdit, onBack }: ReviewStepProps) {
         {hasCachedPdf && !dataChanged ? (
           <button type="button" onClick={() => { setShowPreview(true); window.scrollTo({ top: 0, behavior: 'smooth' }); }} className="btn-primary">
             <span className="flex items-center justify-center gap-2">
-              <span className="material-symbols-outlined text-[20px]">picture_as_pdf</span>
+              <Icon name="picture_as_pdf" size={20} />
               View Generated PDF
             </span>
           </button>

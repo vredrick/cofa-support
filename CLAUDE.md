@@ -2,9 +2,13 @@
 
 ## Current purpose
 
-A form library for FSM citizens: choose a form, fill it out, download, print, and sign. The site is an independent community tool and does not submit applications or renew passports. Keep the original logo in `public/cofa-supports-logo.svg`.
+The website mainly promotes the COFA Support iPhone app ("Made for FSM citizens living under COFA") and keeps the web forms as the second option for people without an iPhone: fill out a form, download, print, and sign. The site is an independent community tool and does not submit applications or renew passports. Keep the original logo in `public/cofa-supports-logo.svg`.
 
-The homepage catalog is `src/data/forms.ts`; `LandingPage.tsx` renders three simple form rows. Passport Form 500B uses the existing React wizard at `?form=passport`. The election fillers at `public/elections/?form=registration` and `?form=absentee` reuse the supplied templates and field coordinates. Their answers, signatures and optional document copies stay in memory. Print-and-sign remains the default; Draw mode adds a signature and date. Signed registrations for all four FSM states offer an email packet with optional document merging, defaulting to separate attachments. Use National Election Office wording, one residence explanation, and preserve the office guidance supplied by email; see README.md for attribution and submission rules. The election PDF library is copied from the locked npm dependency by `script/prepare-static.mjs` before development and builds. Read README.md for current setup, source links, and instructions for adding forms.
+The home page (`LandingPage.tsx`) is app-first: a hero, a "What do you want to do?" section with three big buttons that jump to the passport, I-94 and voting sections, six feature rows, each with its App Store screenshot in a phone frame, "Made for your phone", then the web forms at `#forms` (the election pages link back there). Its words, screenshot captions and order, the App Store link and the badge rules live in `src/data/app.ts`; keep them in step with the app's App Store listing (`docs/app-store-listing.md` in the app repo). Say "passport application", not "Form 500B", in headings. The app is FSM only. The screenshots are the approved App Store captures (iPhone 17 Pro Max, from `store-screenshots/raw/` in the app repo), converted to WebP at 300, 600 and 900px wide in `public/screenshots/`; when the app's screens change, re-export all three widths and update each screenshot's `alt` text. Never use a mock-up or generated image, and never the `raw/alternates/` captures. The site makes no third-party requests: fonts are self-hosted by `next/font` and icons are inline SVG (`src/components/Icon.tsx`).
+
+The home page and the reading pages (Privacy, Support) use the owner's "Option C · Bold" look: the system font at very large sizes, near-black (`#0b1218`) on white and white on brand blue (`#1b4f72`), 3px outlines, and tap targets of 48px or more. Its styles are the `.site` block at the end of `globals.css`; `SiteHeader` and the footer live in `SitePage.tsx`. The passport wizard keeps its Tailwind styles.
+
+The web form catalog is `src/data/forms.ts`; `LandingPage.tsx` renders it as three simple form rows. Passport Form 500B uses the existing React wizard at `?form=passport`. The election fillers at `public/elections/?form=registration` and `?form=absentee` reuse the supplied templates and field coordinates. Their answers, signatures and optional document copies stay in memory. Print-and-sign remains the default; Draw mode adds a signature and date. Signed registrations for all four FSM states offer an email packet with optional document merging, defaulting to separate attachments. Use National Election Office wording, one residence explanation, and preserve the office guidance supplied by email; see README.md for attribution and submission rules. The election PDF library is copied from the locked npm dependency by `script/prepare-static.mjs` before development and builds. Read README.md for current setup, source links, and instructions for adding forms.
 
 The existing passport implementation notes below remain useful, but earlier nation-selector and marketing landing-page descriptions are historical. Do not reintroduce them.
 
@@ -14,7 +18,7 @@ The existing passport implementation notes below remain useful, but earlier nati
 - **Language:** TypeScript (strict mode)
 - **Styling:** Tailwind CSS 3.4 with custom theme colors (`ocean`, `gold`, `surface`, `ink`, `muted`, `error`)
 - **Fonts:** Public Sans (body), DM Serif Display (serif accents), Space Mono (monospace labels) — loaded via `next/font/google` with CSS variable strategy
-- **Icons:** Material Symbols Outlined (loaded via `<link>` in layout)
+- **Icons:** inline SVG line icons in `src/components/Icon.tsx` (no icon font, no third-party request)
 - **PDF generation:** pdf-lib 1.17
 - **React:** 18.x (all client components, no server components)
 - **Linting:** ESLint with next/core-web-vitals and next/typescript
@@ -48,19 +52,17 @@ cofa-support/
 ├── public/
 │   ├── AmendedPassportApplication0001.pdf  # FSM Form 500B PDF template
 │   ├── cofa-supports-logo.svg # COFA Supports logo (footer branding)
-│   ├── passport-fsm.webp     # FSM passport cover image (landing page)
-│   ├── passport-rmi.png      # RMI passport cover image (landing page)
-│   └── passport-palau.png    # Palau passport cover image (landing page)
 ├── src/
 │   ├── app/
-│   │   ├── layout.tsx        # Root layout (Public Sans + DM Serif Display + Space Mono fonts, Material Symbols link, metadata)
+│   │   ├── layout.tsx        # Root layout (Public Sans + DM Serif Display + Space Mono fonts, metadata)
 │   │   ├── page.tsx          # Home page: view toggle (landing/wizard), navigation state
-│   │   ├── globals.css       # Tailwind directives + component classes (btn, card, form-input) + landing page styles (nav-pill, feature-card, step-card, etc.)
+│   │   ├── globals.css       # Tailwind directives + component classes (btn, card, form-input) + the `.site` styles for the home and reading pages
 │   │   ├── favicon.ico
 │   │   └── fonts/            # Geist font files (woff, legacy — not currently used)
 │   ├── components/
-│   │   ├── LandingPage.tsx   # Full landing page: floating nav, hero, nation cards (FSM/RMI/Palau), old way vs better way, how it works steps, footer
-│   │   ├── DetailsModal.tsx  # FSM passport info modal (requirements, fees, offices)
+│   │   ├── Icon.tsx          # Inline SVG icons (replaces the Material Symbols font)
+│   │   ├── LandingPage.tsx   # App-first home page: hero, "What do you want to do?", feature rows with App Store screenshots, web forms (#forms)
+│   │   ├── SitePage.tsx      # SiteHeader, footer, disclaimer; wraps the Privacy and Support pages
 │   │   ├── Sidebar.tsx       # Desktop sidebar nav (w-80) + right-side mobile drawer (step tracking only)
 │   │   ├── MobileHeader.tsx  # Sticky mobile header: back arrow (left), title, step badge + hamburger (right)
 │   │   ├── PrivacyNotice.tsx # Dismissible privacy banner with Material Symbol icon
@@ -77,7 +79,7 @@ cofa-support/
 │   │       ├── RadioGroup.tsx # Stacked (with shadow) or inline radio button group
 │   │       └── YesNoToggle.tsx # Two-button yes/no selector (TriState), 56px height
 │   ├── data/
-│   │   └── nations.ts        # COFA nation definitions, FSM passport info (fees, offices, etc.)
+│   │   └── nations.ts        # FSM passport info (fees, offices, etc.), equal to public/content/fsm.json
 │   ├── lib/
 │   │   ├── pdf-filler.ts     # PDF generation: fill template + draw checkmarks + read-only flatten
 │   │   ├── field-mapping.ts  # AcroForm field IDs extracted from template
@@ -99,7 +101,7 @@ cofa-support/
 
 `page.tsx` manages a `view` state (`'landing' | 'wizard'`) to toggle between two top-level views without route changes:
 
-- **Landing view (`'landing'`):** Renders `<LandingPage>` — a multi-section landing page with floating pill navbar, hero with CTA, nation passport cards (FSM active, RMI/Palau coming soon), "The Old Way vs A Better Way" messaging, how-it-works steps, and footer. On mobile, nation cards scroll horizontally with snap-to-center; FSM appears first in DOM order, with CSS `order` classes repositioning it to center on desktop.
+- **Landing view (`'landing'`):** Renders `<LandingPage>`, the app-first home page described under Current purpose.
 - **Wizard view (`'wizard'`):** Renders the existing Sidebar + MobileHeader + Wizard layout for FSM Form 500B.
 
 Clicking "Passport Renewal" or "Start Application" in the landing page/modal sets view to `'wizard'`. The Sidebar accepts an optional `onBackToLanding` prop and renders a "Back to Home" button (with home icon) under the branding in both the desktop sidebar and mobile drawer.
@@ -224,7 +226,7 @@ Defined in `tailwind.config.ts`:
 - **Typography:** Bold labels (`text-lg font-bold`), large headings (`text-4xl font-bold tracking-tight`)
 - **Cards:** `.card` for standard sections, `.card-hard` for brutalist shadow (`4px 4px 0 #1B4F72`)
 - **Focus rings:** Gold (`focus:ring-4 focus:ring-gold-focus`) for accessibility
-- **Icons:** Material Symbols Outlined, referenced as `<span className="material-symbols-outlined">icon_name</span>`
+- **Icons:** `<Icon name="download" size={20} />` from `src/components/Icon.tsx`; add a path there for a new icon
 - **Shadows:** `shadow-hard` (4px 4px 0 #1B4F72), `shadow-hard-sm` (2px 2px 0 #1B4F72), `shadow-premium` / `shadow-premium-hover` (landing page cards), `shadow-smooth` (modals)
 - **Sticky navigation bar:** Back/Continue buttons in all wizard steps (0-4) use a sticky bottom bar (`sticky bottom-0 z-10`) with `bg-surface` background and `border-t border-ocean/10` separator. Negative margins (`-mx-4 px-4 sm:-mx-8 sm:px-8`) extend the background to the edges of the content container.
 
@@ -236,18 +238,6 @@ Defined in `tailwind.config.ts`:
 4. Add the UI input to the appropriate step component
 5. Add the field mapping in `src/lib/pdf-filler.ts` (use `setTextField` for text, `checkBox` for checkboxes)
 6. Add the field to `ReviewStep.tsx` for display in the summary
-
-### Adding New COFA Nations
-
-When adding RMI or Palau support:
-
-1. Update the nation's `status` from `'coming-soon'` to `'available'` in `src/data/nations.ts`
-2. Add a new PDF template to `public/`
-3. Create a new field mapping file (or extend `field-mapping.ts` with nation-specific sections)
-4. Add a passport info object (like `FSM_PASSPORT_INFO`) to `src/data/nations.ts` for the details modal
-5. The form data model may need new types if the other nation's form has different fields
-6. The wizard steps may need conditional sections or entirely new step components
-7. Add a new card to the landing page nation cards section in `LandingPage.tsx` (follow the FSM card pattern for active nations, RMI/Palau pattern for coming-soon)
 
 ## Important Gotchas
 
@@ -293,10 +283,9 @@ This is a small project with a flat structure. The key files to understand are:
 | File | Purpose |
 |------|---------|
 | `src/types/form.ts` | All types and initial data — start here to understand the data model |
-| `src/data/nations.ts` | COFA nation definitions + FSM passport info (fees, offices, requirements) |
+| `src/data/nations.ts` | FSM passport info (fees, offices, requirements), kept equal to `public/content/fsm.json` |
 | `src/app/page.tsx` | View toggle (landing/wizard) + navigation state |
-| `src/components/LandingPage.tsx` | Nation selector — passport cover cards, hero, FSM actions |
-| `src/components/DetailsModal.tsx` | FSM passport info modal — requirements, fees, processing, offices |
+| `src/components/LandingPage.tsx` | App-first home page; copy, screenshots and their alt text come from `src/data/app.ts` |
 | `src/components/Wizard.tsx` | Form state hub — owns all form data, renders current step |
 | `src/components/Sidebar.tsx` | Desktop sidebar + right-side mobile drawer — step nav only on mobile |
 | `src/components/MobileHeader.tsx` | Mobile sticky header — back arrow (left), hamburger + step badge (right) |
@@ -305,6 +294,6 @@ This is a small project with a flat structure. The key files to understand are:
 | `src/lib/validation.ts` | Validation rules — defines what is required and format constraints |
 | `src/components/steps/` | Individual wizard steps — the UI for data entry |
 | `src/components/ui/` | Reusable form components — shared across all steps |
-| `src/app/globals.css` | Tailwind component classes + landing page styles + slide-in-right animation |
+| `src/app/globals.css` | Tailwind component classes, the `.site` styles for the home and reading pages, slide-in-right animation |
 | `next.config.mjs` | Static export config (no base path; served from cofasupport.com) |
 | `.github/workflows/deploy.yml` | GitHub Actions workflow — auto-deploys to GitHub Pages on push to main |
