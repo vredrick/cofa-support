@@ -22,6 +22,13 @@ export const APP_STORE_ID = '6814632860';
 
 export const APP_STORE_BADGE = '/app-store-badge.svg';
 
+/**
+ * The site's own "email me when it's out" service (Vercel). It accepts POST JSON
+ * {email, website}, where website is a honeypot, and allows only the cofasupport.com origins.
+ * The home page shows the sign-up form while APP_STORE_URL is null.
+ */
+export const RELEASE_SIGNUP_URL = 'https://signup.cofasupport.com/api/subscribe';
+
 export interface AppScreenshot {
   /** Matches the App Store screenshot order. */
   number: number;
