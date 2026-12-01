@@ -4,7 +4,7 @@
 
 The website mainly promotes the COFA Support iPhone app ("Made for FSM citizens living under COFA") and keeps the web forms as the second option for people without an iPhone: fill out a form, download, print, and sign. The site is an independent community tool and does not submit applications or renew passports. Keep the original logo in `public/cofa-supports-logo.svg`.
 
-The home page (`LandingPage.tsx`) is app-first: a hero, a "What do you want to do?" section with three big buttons that jump to the passport, I-94 and voting sections, six feature rows with App Store screenshot slots, "Made for your phone", then the web forms at `#forms` (the election pages link back there). Its words, screenshot captions and order, the App Store link and the badge rules live in `src/data/app.ts`; keep them in step with the app's App Store listing (`docs/app-store-listing.md` in the app repo). Say "passport application", not "Form 500B", in headings. The app is FSM only. Never fill a screenshot slot with a mock-up or generated image. The site makes no third-party requests: fonts are self-hosted by `next/font` and icons are inline SVG (`src/components/Icon.tsx`).
+The home page (`LandingPage.tsx`) is app-first: a hero, a "What do you want to do?" section with three big buttons that jump to the passport, I-94 and voting sections, six feature rows, each with its App Store screenshot in a phone frame, "Made for your phone", then the web forms at `#forms` (the election pages link back there). Its words, screenshot captions and order, the App Store link and the badge rules live in `src/data/app.ts`; keep them in step with the app's App Store listing (`docs/app-store-listing.md` in the app repo). Say "passport application", not "Form 500B", in headings. The app is FSM only. The screenshots are the approved App Store captures (iPhone 17 Pro Max, from `store-screenshots/raw/` in the app repo), converted to WebP at 300, 600 and 900px wide in `public/screenshots/`; when the app's screens change, re-export all three widths and update each screenshot's `alt` text. Never use a mock-up or generated image, and never the `raw/alternates/` captures. The site makes no third-party requests: fonts are self-hosted by `next/font` and icons are inline SVG (`src/components/Icon.tsx`).
 
 The home page and the reading pages (Privacy, Support) use the owner's "Option C · Bold" look: the system font at very large sizes, near-black (`#0b1218`) on white and white on brand blue (`#1b4f72`), 3px outlines, and tap targets of 48px or more. Its styles are the `.site` block at the end of `globals.css`; `SiteHeader` and the footer live in `SitePage.tsx`. The passport wizard keeps its Tailwind styles.
 
@@ -61,7 +61,7 @@ cofa-support/
 │   │   └── fonts/            # Geist font files (woff, legacy — not currently used)
 │   ├── components/
 │   │   ├── Icon.tsx          # Inline SVG icons (replaces the Material Symbols font)
-│   │   ├── LandingPage.tsx   # App-first home page: hero, "What do you want to do?", feature rows with screenshot slots, web forms (#forms)
+│   │   ├── LandingPage.tsx   # App-first home page: hero, "What do you want to do?", feature rows with App Store screenshots, web forms (#forms)
 │   │   ├── SitePage.tsx      # SiteHeader, footer, disclaimer; wraps the Privacy and Support pages
 │   │   ├── Sidebar.tsx       # Desktop sidebar nav (w-80) + right-side mobile drawer (step tracking only)
 │   │   ├── MobileHeader.tsx  # Sticky mobile header: back arrow (left), title, step badge + hamburger (right)
@@ -285,7 +285,7 @@ This is a small project with a flat structure. The key files to understand are:
 | `src/types/form.ts` | All types and initial data — start here to understand the data model |
 | `src/data/nations.ts` | FSM passport info (fees, offices, requirements), kept equal to `public/content/fsm.json` |
 | `src/app/page.tsx` | View toggle (landing/wizard) + navigation state |
-| `src/components/LandingPage.tsx` | App-first home page; copy and screenshot slots come from `src/data/app.ts` |
+| `src/components/LandingPage.tsx` | App-first home page; copy, screenshots and their alt text come from `src/data/app.ts` |
 | `src/components/Wizard.tsx` | Form state hub — owns all form data, renders current step |
 | `src/components/Sidebar.tsx` | Desktop sidebar + right-side mobile drawer — step nav only on mobile |
 | `src/components/MobileHeader.tsx` | Mobile sticky header — back arrow (left), hamburger + step badge (right) |

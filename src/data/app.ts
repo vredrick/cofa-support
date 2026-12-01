@@ -33,10 +33,14 @@ export interface AppScreenshot {
   /** What the feature does, in the listing's words. */
   body: string[];
   /**
-   * A real app screenshot in public/screenshots/, for example '/screenshots/2-passport.png'.
-   * Null shows a marked placeholder. Never fill this with a mock-up or generated image.
+   * A real app screenshot, as the base of its files in public/screenshots/: '/screenshots/01-home'
+   * means 01-home-300.webp, -600.webp and -900.webp. They are made from the approved App Store
+   * captures (iPhone 17 Pro Max, 1320×2868). Null shows a marked placeholder. Never fill this
+   * with a mock-up or generated image.
    */
   src: string | null;
+  /** What the screen shows, for people who cannot see the image. */
+  alt: string;
 }
 
 export const APP_SCREENSHOTS: readonly AppScreenshot[] = [
@@ -45,7 +49,8 @@ export const APP_SCREENSHOTS: readonly AppScreenshot[] = [
     caption: 'Made for FSM citizens living under COFA',
     topic: 'COFA Support for iPhone',
     body: [],
-    src: null,
+    src: '/screenshots/01-home',
+    alt: 'The COFA Support home screen. Under “What do you need to do?” are the passport application, getting your I-94 record, replacing a lost or stolen passport, registering to vote, and requesting an absentee ballot.',
   },
   {
     number: 2,
@@ -56,7 +61,8 @@ export const APP_SCREENSHOTS: readonly AppScreenshot[] = [
       'Fill out the application for your first FSM passport, a renewal, or a replacement for a passport that was lost, stolen, or damaged.',
       'Answer simple questions, one step at a time. Your answers save as you go, so you can stop and come back later.',
     ],
-    src: null,
+    src: '/screenshots/02-passport-details',
+    alt: 'The passport application’s “Your details” step, with a progress bar and fields for first, middle and last name, other names used, and date of birth, filled in with sample answers.',
   },
   {
     number: 3,
@@ -66,7 +72,8 @@ export const APP_SCREENSHOTS: readonly AppScreenshot[] = [
       'The app fills in the real FSM passport application (Form 500B) for you, ready to print, sign, and send. Replacing a lost, stolen, or damaged passport? The app adds the Embassy\u2019s affidavit too.',
       'See what to bring, the estimated fees, and where to send your application.',
     ],
-    src: null,
+    src: '/screenshots/03-passport-pdf',
+    alt: 'A filled-in FSM passport application (Form 500B) shown as a PDF, with buttons to print it, share or save it, and edit your answers.',
   },
   {
     number: 4,
@@ -77,7 +84,8 @@ export const APP_SCREENSHOTS: readonly AppScreenshot[] = [
       'Your I-94 shows that you entered the U.S. legally. COFA Support opens the official U.S. CBP website inside the app and guides you through it.',
       'Tap to fill in your name, date of birth, and passport number, then save a copy of your I-94 on your iPhone to print or share.',
     ],
-    src: null,
+    src: '/screenshots/04-i94',
+    alt: 'The “Get your I-94 record” screen. It shows the four steps, the name, date of birth and passport number to check before they go to CBP, and an “Open the CBP website” button.',
   },
   {
     number: 5,
@@ -88,7 +96,8 @@ export const APP_SCREENSHOTS: readonly AppScreenshot[] = [
       'Fill out the voter registration application. Pick your state and election district from the official list.',
       'Fill out the absentee ballot application for the March 2, 2027 FSM Congressional General Election. Requests for a ballot by mail must arrive by January 21, 2027.',
     ],
-    src: null,
+    src: '/screenshots/05-voter-polling-place',
+    alt: 'A list of Chuuk polling places grouped by election district, with Weno selected.',
   },
   {
     number: 6,
@@ -98,7 +107,8 @@ export const APP_SCREENSHOTS: readonly AppScreenshot[] = [
       'Sign election forms on the screen, or print them and sign by hand.',
       'A signed voter registration can be emailed to the National Election Office from your own Mail app.',
     ],
-    src: null,
+    src: '/screenshots/06-sign',
+    alt: 'The “Draw your signature” screen, with a signature drawn in the box, the date beside it, and a “Use this signature” button.',
   },
   {
     number: 7,
@@ -108,7 +118,8 @@ export const APP_SCREENSHOTS: readonly AppScreenshot[] = [
       'Your answers, saved details, and documents are encrypted on your iPhone, and you can lock them with Face ID. Nothing you type is sent to us.',
       'Your I-94 details go only to the official CBP website, when you choose to use it. You can delete everything at any time in Settings.',
     ],
-    src: null,
+    src: '/screenshots/07-privacy',
+    alt: 'The “Your privacy” sheet: “Your answers stay private”, followed by what is stored on the iPhone and how it is encrypted.',
   },
 ];
 

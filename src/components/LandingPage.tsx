@@ -55,14 +55,28 @@ function AppStoreStatus() {
   );
 }
 
+/** Widths of the WebP files in public/screenshots/. The frame shows 276px (216px on phones), so 900 covers 3x screens. */
+const SHOT_WIDTHS = [300, 600, 900] as const;
+
 /** A real app screenshot in a phone frame, or a marked slot until one is supplied. Never a mock-up. */
-function ScreenshotSlot({ shot }: { shot: AppScreenshot }) {
+function ScreenshotSlot({ shot, priority = false }: { shot: AppScreenshot; priority?: boolean }) {
   if (shot.src) {
+    const file = (width: number) => `${basePath}${shot.src}-${width}.webp`;
     return (
       <figure className="shot">
         <div className="shot-screen">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={`${basePath}${shot.src}`} alt={`COFA Support app screen: ${shot.caption}`} width="1320" height="2868" loading="lazy" />
+          <img
+            src={file(600)}
+            srcSet={SHOT_WIDTHS.map((width) => `${file(width)} ${width}w`).join(', ')}
+            sizes="(max-width: 820px) 216px, 276px"
+            alt={shot.alt}
+            width="1320"
+            height="2868"
+            loading={priority ? 'eager' : 'lazy'}
+            fetchPriority={priority ? 'high' : undefined}
+            decoding="async"
+          />
         </div>
       </figure>
     );
@@ -111,7 +125,7 @@ export default function LandingPage({ onStartApplication }: LandingPageProps) {
                 No iPhone? <a href="#forms">Fill out the form in your browser</a>.
               </p>
             </div>
-            <ScreenshotSlot shot={hero} />
+            <ScreenshotSlot shot={hero} priority />
           </div>
         </section>
 
