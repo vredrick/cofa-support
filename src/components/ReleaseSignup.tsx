@@ -3,14 +3,12 @@
 import { useEffect, useId, useRef, useState, type FormEvent } from 'react';
 import { RELEASE_SIGNUP_URL } from '@/data/app';
 
-const basePath = process.env.NEXT_PUBLIC_BASE_PATH || '';
-
 type Status = 'idle' | 'sending' | 'done' | 'invalid' | 'failed';
 
 const MESSAGES: Record<Status, string> = {
   idle: '',
   sending: 'Signing you up…',
-  done: 'You’re on the list. We’ll email you once when it’s out.',
+  done: 'You’re on the list.',
   invalid: 'That email address doesn’t look right. Check it and try again.',
   failed: 'Sorry, we couldn’t sign you up just now. Check your internet connection and try again.',
 };
@@ -18,8 +16,9 @@ const MESSAGES: Record<Status, string> = {
 /**
  * "Email me when it's out", shown until the app is on the App Store. The address goes to the
  * site's own sign-up service only when the person taps the button; the privacy policy's
- * #release-email section describes what happens to it. The form stays disabled until this
- * script runs, so without JavaScript it never posts the address anywhere.
+ * "Release email" entry covers it. The owner wants no privacy or deletion copy beside the form.
+ * The form stays disabled until this script runs, so without JavaScript it never posts the
+ * address anywhere.
  */
 export default function ReleaseSignup() {
   const id = useId();
@@ -93,7 +92,6 @@ export default function ReleaseSignup() {
                 autoCapitalize="none"
                 spellCheck={false}
                 aria-invalid={status === 'invalid' || undefined}
-                aria-describedby={`${id}-note`}
               />
               <button type="submit" aria-disabled={sending || undefined}>
                 {sending ? 'Sending…' : 'Notify me'}
@@ -118,10 +116,6 @@ export default function ReleaseSignup() {
         tabIndex={-1}
       >
         {MESSAGES[status]}
-      </p>
-      <p className="signup-note" id={`${id}-note`}>
-        One email when the app is released. Then we delete your address.{' '}
-        <a href={`${basePath}/privacy/#release-email`}>How we handle it</a>
       </p>
     </section>
   );

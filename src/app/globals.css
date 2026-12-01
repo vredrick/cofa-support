@@ -228,7 +228,6 @@ body {
 .site .hero .signup :focus-visible { outline-color: var(--ink); }
 .signup-status:focus { outline: none; }
 .signup-status.is-done:focus-visible { outline: 4px solid var(--ink); outline-offset: 4px; }
-.signup-note { margin-top: 14px; font-size: 17px; color: var(--body); }
 .site .facts3 { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 24px; font-size: 22px; font-weight: 800; color: var(--gold-hi); }
 .facts3 li { display: inline-flex; align-items: center; gap: 8px; }
 .webnote { margin-top: 26px; font-size: 20px; }

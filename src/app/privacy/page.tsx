@@ -25,10 +25,6 @@ export default function PrivacyPage() {
           <li>Your form answers stay on your phone or computer. We never see them.</li>
           <li>We do not sell your information, show ads, or track you across other apps or websites.</li>
           <li>COFA Support does not send your forms to any office. You print, sign, and send them yourself.</li>
-          <li>
-            If you sign up on the website for an email when the app is released, we keep your email address only until we
-            send that one email.
-          </li>
         </ul>
       </div>
 
@@ -45,8 +41,13 @@ export default function PrivacyPage() {
         </p>
         <h3>No analytics or cookies</h3>
         <p>
-          The website has no analytics, no ads, and no tracking cookies, and it does not track your visits. The only thing
-          the website keeps is an email address you choose to give for the release email, described below.
+          The website has no analytics, no ads, and no tracking cookies. Apart from the release email sign-up below, it
+          does not keep anything about you between visits.
+        </p>
+        <h3>Release email</h3>
+        <p>
+          If you sign up for the release email, your address is stored with our hosting provider (Vercel) and used to
+          tell you when the app is out.
         </p>
         <h3>Hosting</h3>
         <p>
@@ -56,35 +57,12 @@ export default function PrivacyPage() {
         </p>
         <p>
           The website&apos;s fonts and icons come from cofasupport.com itself. Pages do not load anything from other
-          websites unless you follow a link. The release email form sends your address to signup.cofasupport.com, our
-          own sign-up service, and only when you tap Notify me.
+          websites unless you follow a link.
         </p>
         <h3>Sharing and email</h3>
         <p>
           Your PDF only leaves your device if you choose to download, share, or email it. When you share, your device&apos;s
           share menu sends it to the person or app you pick. When you email a form, you send it from your own email app.
-        </p>
-      </section>
-
-      <section aria-labelledby="release-email">
-        <h2 id="release-email">Release email sign-up (website)</h2>
-        <p>
-          On the home page you can give your email address to get one email when the COFA Support app is on the App
-          Store. Signing up is up to you. You do not need to sign up to use the website.
-        </p>
-        <p>
-          If you sign up, your email address is stored in private storage with Vercel, the hosting provider for this
-          sign-up form. Like most web hosts, Vercel may record basic technical details, such as your IP address, when the
-          form sends your address. See <a href="https://vercel.com/legal/privacy-policy">Vercel&apos;s privacy policy</a>.
-        </p>
-        <p>
-          We use your address only to send that one email when COFA Support is released on the App Store. Then we delete
-          it. We never share or sell your address.
-        </p>
-        <p>
-          To have your address removed sooner, ask on our <a href={ISSUES_URL}>GitHub issues page</a>. Issues are public,
-          so do not post your email address there. Say that you want your sign-up removed, and we will reply there to
-          arrange it privately.
         </p>
       </section>
 
@@ -195,9 +173,7 @@ export default function PrivacyPage() {
         </p>
         <h3>On the website</h3>
         <p>
-          The website keeps nothing except a release email sign-up, if you made one. We delete those addresses after
-          the release email is sent. To have yours removed sooner, see{' '}
-          <a href="#release-email">Release email sign-up</a> above. Close the page to clear your form answers. Delete any PDF
+          Apart from a release email sign-up, the website keeps nothing. Close the page to clear your answers. Delete any PDF
           you downloaded from your device yourself.
         </p>
       </section>
